@@ -4,6 +4,10 @@ Current stage: **1.7.0 published; sustained use and 1.8 feedback collection**. T
 
 Previous published baseline: [1.6.0](https://github.com/arctan303/creator.skill/releases/tag/v1.6.0), 2026-10-14, at release commit `55bb1fb`. GitHub Actions, the tag, downloaded assets and installation were verified. The [public overview](../README.md) and quickstarts now target published 1.7.0.
 
+## Repository conventions
+
+Branch cleanup (user correction, 2026-11-12): after a task or release is complete, remove its unused temporary local branches and any corresponding remote branches once their commits are merged into the retained target and no active worktree or task uses them. Preserve unmerged or active work; cleanup does not rewrite release tags or authorize another release.
+
 ## Architecture and current work
 
 - AGENTS.md is the canonical workflow policy; .agents/skills contains scoped capabilities and English discovery metadata.
