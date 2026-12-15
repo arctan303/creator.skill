@@ -2,9 +2,11 @@
 
 ## Active work
 
-2026-12-15 · The user authorized publishing 1.8.0 via the existing VERSION-triggered GitHub workflow on main. Validate the staged source, review what will be public, confirm the tag and download both packages. Check installation and upgrade in disposable projects. Preserve all user installations. Future work should start from actual field observations.
+Use [1.8.0 field reports](workflow-1.8.md#capture-during-ordinary-use) to decide what needs to change next. Record concrete failures as they occur and merge repeats. No further release or feature set is scheduled.
 
-The [reviewed implementation](workflow-1.8.md#local-workflow-update) covers FB18-002–007 on baseline `99ca377`. [Script checks and synthetic tasks](workflow-1.8.md#additional-verification) are separate from release verification and real use.
+## Completed 1.8.0 delivery
+
+[1.8.0](validation/1.8-release.md) shipped on 2026-12-15 at `5a716fc`. The [reviewed changes](workflow-1.8.md#local-workflow-update) cover FB18-002–007. [Script checks and synthetic tasks](workflow-1.8.md#additional-verification) provide local evidence. Longer-term behavior remains open to field verification.
 
 ## Completed 1.7.0 delivery
 

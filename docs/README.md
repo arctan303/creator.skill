@@ -2,9 +2,9 @@
 
 Creovator helps Codex and Claude Code users carry a project from one session to the next. The workflow keeps product decisions and evidence in the project, delegates routine engineering choices to the agent and asks the user about unresolved consequences. Prefer a focused check and an existing document over a new process.
 
-- **Release baseline**. [1.7.0](validation/1.7-release.md) is the previous verified release. [Installation](quickstart.md) now targets [1.8.0](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0). Confirm the tag and both assets on GitHub before using that version.
-- **Release scope**. [1.8](workflow-1.8.md#local-workflow-update) covers orientation, cleanup, corrections, removal and lighter maintenance. [Independent advice, version identity and local UI design](workflow-1.8.md#workflow-review) have [local evidence](workflow-1.8.md#additional-verification). See the [plan](DEV-PLAN.md#active-work) for publication checks and field feedback.
-- **Open issues**. The [manifest ordering finding](workflow-1.8.md#fb18-001-cross-platform-manifest-order-affects-byte-reproduction) remains separate. The [formal evaluation plan](tasks/workflow-eval-loop-20261112.md) is deferred. Synthetic tasks cannot establish long-term retention or live host behavior.
+- [**1.8.0**](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0) shipped on 2026-12-15. The [release checks](validation/1.8-release.md) cover the tag, both public ZIPs, fresh installation and upgrade from 1.7.0. See [installation](quickstart.md).
+- [1.8 changes](workflow-1.8.md#local-workflow-update) cover session context, cleanup, corrections, removal and lighter maintenance. The [workflow review](workflow-1.8.md#workflow-review) covers independent advice, version identity and local UI design. [Current work](DEV-PLAN.md#active-work) follows real use.
+- [Manifest key order](workflow-1.8.md#fb18-001-cross-platform-manifest-order-affects-byte-reproduction) still varies by platform. The [formal evaluation plan](tasks/workflow-eval-loop-20261112.md) remains deferred. [Synthetic tasks](workflow-1.8.md#additional-verification) cannot establish long-term retention or live host behavior.
 
 ## Architecture and current work
 
@@ -13,7 +13,7 @@ Creovator helps Codex and Claude Code users carry a project from one session to 
 | Change agent behavior | [AGENTS.md](../AGENTS.md), 12 canonical [skills](../.agents/skills/), [shared rules](../.creator/references/workflow-contract.md). Claude adapters delegate to the same skills. |
 | Maintain a project's documentation | [Project knowledge](../.agents/skills/project-knowledge/SKILL.md) and [legacy cleanup](../.creator/references/docs-migration-1.5.md). Keep one current entry and separate historical evidence. |
 | Work on UI | [Project design](../.creator/references/project-design.md) covers local decisions, implementation and review without a gateway. The [nine full modules](../design-library/README.md) are optional sources for [deeper adaptation](design-adaptation.md). |
-| Build and check | [Build and installation scripts](../scripts/), [runtime scripts](../.creator/scripts/) and [regressions](../tests/). Record feedback under [1.8](workflow-1.8.md). |
+| Build and check | [Build and installation scripts](../scripts/), [runtime scripts](../.creator/scripts/) and [regressions](../tests/). Record [field feedback](workflow-1.8.md#capture-during-ordinary-use) once per issue. |
 
 ## Repository conventions
 

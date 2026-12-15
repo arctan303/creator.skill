@@ -1,8 +1,8 @@
 # 1.8 field feedback and candidates
 
-This record covers [1.7.0](validation/1.7-release.md) field feedback and [1.8.0](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0) development. The historical local builds below predate the release. See [current status](README.md) for publication and verification.
+[1.8.0](validation/1.8-release.md) shipped on 2026-12-15. FB18-002–007 describe the changes prompted by [1.7.0](validation/1.7-release.md) use. The development builds and synthetic tasks below predate publication.
 
-The [1.7 feedback record](workflow-1.7.md) is closed and retained as history. New reports use stable `FB18-xxx` IDs, including observations made while using 1.7.0. The first entry is an observed release-reproduction issue, separate from user/model behavior feedback.
+The [1.7 feedback record](workflow-1.7.md) is closed. Keep new field observations here. Update an existing issue when it recurs. Use the next free `FB18-xxx` ID for a distinct finding and retain the observed version.
 
 ## Capture during ordinary use
 
@@ -14,9 +14,9 @@ The assistant reads the affected project's `.creator/install-state.json` and rec
 
 Distinguish a user report, an independently reproduced defect and an inferred cause. Merge repeated evidence into the same issue rather than renumbering or creating duplicate tasks. Keep private logs/conversations and credentials out of this public record; use a redacted summary or synthetic case.
 
-## 1.7.0 使用观察重点
+## 1.7.0 使用观察重点（历史）
 
-以下八项沿用 1.7 的试用关注点，供日常使用时自然反馈；它们不是已发现的问题，也不是每项任务必须执行的测试清单。新增报告使用 `FB18-xxx`，由助手记录可读取的包摘要，不要求用户查找。
+以下八项是 1.7 试用时的关注点，仅保留作历史对照。
 
 - 设计读取：UI 任务是否实际读取项目设计入口及适用的逐层引用，日常开发是否只使用本地已采纳规则。
 - 设计适配：网关是否能为新项目裁切、为已有规范补缺，并保留项目约定、路径和例外。
@@ -35,7 +35,7 @@ Distinguish a user report, an independently reproduced defect and an inferred ca
 - Expected/observed: rebuilding identical LF Git blobs should reproduce package member bytes. Existing Windows Python 3.12 and the unmodified build script match all 20 gateway members and 67 of 68 workflow members; only manifest key order differs from the published Ubuntu artifact. Manifest values and every declared file digest are identical. Main-session independent checking attributes the order exactly to Windows versus POSIX Path sorting.
 - Reproduction: build the release commit from LF-only blobs on Windows and compare ZIP-member hashes with the official assets. Do not use a CRLF worktree, semantic JSON normalization or a reordered diagnostic as proof that the original byte comparison passed.
 - Impact: strict cross-platform reproduction reports a difference; package identity still uses the official asset digest. Fresh/repeated installation and real Git CRLF upgrade passed. No runtime-rule or content defect was observed from this ordering difference.
-- Status: recorded for 1.8 consideration; no build-script change or asset replacement authorized by this entry. A future bounded fix could use platform-independent path ordering, with a regression check before deciding implementation. Linux independent rebuilding remains unavailable locally; no new environment was installed.
+- Still open on 2026-12-15. The [1.8.0 release comparison](validation/1.8-release.md) reproduced the same ordering difference. A future fix could use platform-independent path ordering with a regression test. The original build and public packages remain unchanged.
 
 ### FB18-002–004 · 2026-12-14 使用反馈
 
@@ -123,7 +123,7 @@ Read-only sampling found the reported duplicate clause and all four incoming ref
 - [评分](../.creator/scripts/evaluate_prompt_cases.py)曾接受布尔计数或漏审，现有下限和新增、复用、受限三种情况。盲测只提供筛选过的工作区。Windows Python 3.12 通过 92 项脚本测试，另有 83 条结构用例、13 组 YAML。普通和扩展文档盘点均无错误。已有大文档仍有密度提示。
 - 临时构建、安装、从官方包升级、重复安装和冲突保护通过。临时工作流包摘要前缀 `04d1d8d48220`，包版本沿用 1.7.0，和官方包内容不同。未替换发布产物。以上结果没有证明宿主自动发现或长期表现。
 
-## From evidence to 1.8
+## Using field evidence
 
 Use [EVOLUTION.md](../EVOLUTION.md) to distinguish demonstrated workflow failures from project preferences and transient host/tool failures. Prioritize by concrete impact and recurrence; an explicit optimization request does not need an occurrence threshold. Candidate fixes need a relevant failure scenario, a counterexample and evidence appropriate to the change.
 
