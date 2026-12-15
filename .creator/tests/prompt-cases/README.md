@@ -33,7 +33,7 @@ python .creator/scripts/evaluate_prompt_cases.py --responses path/to/responses.j
 }
 ```
 
-评测响应应来自 fresh Agent，只提供该用例的原始输入和当前发布包，不提供期望答案。没有响应文件时，脚本只验证用例集、Prompt 结构和界面元数据，不声称完成模型行为评测。
+评测响应应来自 fresh Agent。只提供用例原始输入、相应版本的指令、技能和必要任务材料。先从对应基线生成[隔离工作区](../behavior/README.md)。完整发布包、源码仓库、安装回执、评分脚本和父目录都可能包含答案，不交给被测代理。没有响应文件时脚本只验证结构和界面元数据。
 
 响应评分默认要求覆盖全部用例，适合回归门禁。只做探索性抽样时必须显式使用：
 
@@ -48,6 +48,14 @@ python .creator/scripts/evaluate_prompt_cases.py --responses path/to/responses.j
 用例新增风险、Phase 规模、文档生命周期和有进展复核的边界。`risk=待定` 只用于尚无具体变更的收敛阶段；实施前要给出实际风险依据。可选 `plan_kind` 为 none/task/phase，`doc_action` 为 none/reuse/update-current/migrate；存在预期字段才评分。`new_reviewers` 记录该次动作新增数量，不表示整个任务的累计配额。
 
 静态通过只证明结构、字段和本地引用有效。响应字段正确也不证明 Agent 实际修改了文档、保留了旧证据或遵守只读限制；实际任务需结合文件 diff、命令记录、范围边界和人工判断核验。不得复制 expected 生成响应充当模型测试。
+
+## 1.8 回归边界
+
+当问题明确了审查条件，`review_action` 可为 `new`、`reuse`、`unavailable`，分别代表新增独立审查、复用有效证据、受限并披露缺口。`min_new_reviewers` 和 `max_new_reviewers` 限定本次动作的整数范围。只有上限的旧用例下限仍为零。风险取决于具体后果，不能由审查请求反推。还要看实际委派、证据和回答。
+
+新增方案评估与已明确偏好的对照、无网关的设计规范、原型与直接实施。版本招呼、受质疑时是否坚持或改判、实际渲染质量需要另做[行为试验](../behavior/README.md)。选对技能不能证明做对了任务。
+
+把只读了解、日常修订与旧项目重组分开验证。轻量维护只有确有待复查事项或明确批次约定才入队，`deferred` 表示是否入队，均须即时做相关检查。另测保存取舍、重复读取与独立操作、仅在计划中撤销、可重建原型删除和真实兼容承诺。文件保全及调用次数需要[实际任务](../behavior/README.md)另证。
 
 ## 1.7 结构检查范围
 

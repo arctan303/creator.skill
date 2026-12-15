@@ -65,9 +65,12 @@ def main():
             "Unified package must not contain duplicate policy or legacy commands")
     require(".creator/docs-state.json" not in files and not any(name.startswith("docs/") for name in files),
             "Package must not contain source-project state or project knowledge")
-    expected_policy = ("> Workflow version / 工作流版本: " + manifest["version"] + "\n\n" +
-                       (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
-    require(files["AGENTS.md"].decode("utf-8") == expected_policy, "Canonical policy differs from source")
+    version = manifest["version"]
+    header, _, policy = files["AGENTS.md"].decode("utf-8").partition("\n")
+    require(header == "> Workflow version / 工作流版本: " + version
+            and files[".version"].decode("utf-8").strip() == version, "Workflow version mismatch")
+    require(policy == (ROOT / "AGENTS.md").read_text(encoding="utf-8").partition("\n")[2],
+            "Canonical policy differs from source")
     for skill in manifest["skills"]:
         canonical = files[".agents/skills/" + skill + "/SKILL.md"].decode("utf-8")
         adapter = files[".claude/skills/" + skill + "/SKILL.md"].decode("utf-8")

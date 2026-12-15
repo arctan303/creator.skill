@@ -2,6 +2,21 @@
 
 记录每次发布的变更内容。
 
+## [1.8.0] - 2026-12-15
+
+- Identify the active workflow header in ordinary new chats. Surface material drawbacks on the first recommendation and keep proposals separate from decisions. / 新会话以工作流指令版本开场。首次建议说明实质代价，探讨方案不自动变更项目决定。
+- Shorten skill triggers and support direct UI work, local design rules and interactive prototypes without calling the gateway. / 缩短技能入口，项目可直接做界面、补设计准则和交付交互原型，无需调用网关。
+- Keep Markdown links after indented fence examples visible to checks. Distinguish new, reused and unavailable independent review in applicable cases. / 修复缩进代码示例导致后续链接漏检的问题，区分新增审查、复用证据和缺少独立审查。
+- `project-knowledge` now distinguishes read-only orientation, routine updates and full legacy cleanup. The optional `check_docs.py --cleanup` inventory finds Markdown backlinks and repeated lines. / 区分只读了解、日常维护与旧项目专项整理。可按需定位 Markdown 反向引用和重复正文行。
+- Carry the reason for a correction into active requirements, acceptance and design. Keep routine engineering choices with the agent and reserve maintenance batches for actual deferred reviews. / 把用户纠正的取舍同步到受影响的要求、验收和设计。工程细节由助手决定，只有确需后续复查的小修才入队。
+- Distinguish planned work, disposable prototypes and real compatibility or data obligations when removing a feature. / 删除功能时区分计划、可重建的开发原型和真实的兼容或数据保全责任。
+
+**Upgrade / 升级**
+
+Download both ZIPs. Use the 1.8.0 gateway installer with the workflow ZIP. Keep the existing installation receipt and review the preview before applying. Open a new chat to see `Creovator · 1.8.0`. Deep documentation cleanup is opt-in. [Quickstart](https://github.com/arctan303/creator.skill/blob/v1.8.0/docs/quickstart.md).
+
+下载两个 ZIP，保留原安装回执，用 1.8.0 网关安装器预览后再应用工作流包。升级后新开普通对话可见 `Creovator · 1.8.0`。需要重组旧资料时再明确提出整理请求。[中文快速开始](https://github.com/arctan303/creator.skill/blob/v1.8.0/docs/quickstart.zh-CN.md)。
+
 ## [1.7.0] - 2026-11-12
 
 - UI tasks read the project's adopted design rules and relevant nested references before design, implementation, repair or review. Existing decisions are reused without repeating a design interview. / UI 任务实际读取项目已采用的设计规范及适用的逐层引用，复用既定决定，不重复设计采访。

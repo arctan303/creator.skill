@@ -1,4 +1,4 @@
 interface:
   display_name: "Product requirements"
-  short_description: "Define product changes and resolve consequential scope choices."
-  default_prompt: "Use $product-spec-builder for this task, following the user language and effective project conventions."
+  short_description: "Evaluate proposals and clarify testable product requirements."
+  default_prompt: "Use $product-spec-builder to assess the proposed solution against the goal and clarify only unresolved product decisions."

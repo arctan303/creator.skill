@@ -1,4 +1,4 @@
 interface:
   display_name: "Design brief"
-  short_description: "Adapt design goals and references into project-owned rules."
-  default_prompt: "Use $design-brief-builder to establish or update the relevant project design rules, preserving effective conventions and adopting only suitable scoped references."
+  short_description: "Derive UI rules from real tasks and project constraints."
+  default_prompt: "Use $design-brief-builder to resolve local UI design gaps from the project’s tasks, content and existing decisions."

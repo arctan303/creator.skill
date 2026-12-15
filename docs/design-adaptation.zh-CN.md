@@ -2,11 +2,22 @@
 
 [English](design-adaptation.md) · [首页](../README.zh-CN.md)
 
-设计适配能力及场景参考库随 [1.7.0 网关](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0)提供。下载网关不会自动安装工作流，也不会自动修改项目文档。
+设计适配能力及场景参考库随 [1.8.0 网关](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0)提供。下载网关不会自动安装工作流，也不会自动修改项目文档。
+
+## 直接在项目里工作
+
+已安装 1.8.0 工作流的项目可以直接提出目标。助手读取本地设计约定和例外，按[真实内容和任务](../.creator/references/project-design.md#design-from-the-task)解决空白。无需手动启动网关。
+
+- “排班员在手机上经常看错站台。直接改这个页面，保留原有保存和取消行为。” 交付页面并核对显示与操作。
+- “先做一份可以切换班次、试错和重试的交互原型，不动产品代码。” 交付可操作的原型，说明模拟范围。
+- “只帮我判断改成大图卡片好不好。” 对照实际任务解释代价，不改规范。
+- “把窄屏下的方案写入项目现有设计准则。” 在原文记录适用范围与如何验收。
+
+完整场景库保留在网关里，用于更深入的参考裁切或未安装工作流的项目。项目没采用的建议不会自动成为验收标准。下文介绍可选的网关用法。
 
 ## 通过网关发起适配任务
 
-让代理读取解压后的 1.7.0 [creator 网关](../gateway/SKILL.md)，说明目标项目、相关页面和允许修改的文档。设计适配是自然语言任务，不是安装器参数；即使目标项目尚未安装工作流，也可以独立进行已授权的文档适配。
+让代理读取解压后的 1.8.0 [creator 网关](../gateway/SKILL.md)，说明目标项目、相关页面和允许修改的文档。设计适配是自然语言任务，不是安装器参数；即使目标项目尚未安装工作流，也可以独立进行已授权的文档适配。
 
 新项目可以这样说：
 
@@ -50,7 +61,7 @@
 
 ## 使用发布版网关
 
-从 [1.7.0 Release](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0) 下载 `creator-gateway.zip`，解压到临时目录，让代理读取其中的 `SKILL.md`。网关包含作者参考库；用于项目安装的 `creator-workflow.zip` 包含简短日常流程。如需同时安装或升级工作流，见[快速开始](quickstart.zh-CN.md)。
+从 [1.8.0 Release](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0) 下载 `creator-gateway.zip`，解压到临时目录，让代理读取其中的 `SKILL.md`。网关包含作者参考库；用于项目安装的 `creator-workflow.zip` 包含简短日常流程。如需同时安装或升级工作流，见[快速开始](quickstart.zh-CN.md)。
 
 明确使用选定的已解压网关；若要主动更新可选个人技能，先阅读[网关加载说明](../gateway/references/cli-adapters.md)。
 

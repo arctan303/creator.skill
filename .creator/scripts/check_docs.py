@@ -29,14 +29,69 @@ def local_file(root, value):
     return path
 
 
-def markdown_links(text):
-    # Exclude examples in fenced/inline code; fragments are not validated.
-    text = re.sub(r"(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$", "", text)
+def prose_lines(lines):
+    """Mask fenced examples and preserve original prose and line numbers."""
+    # CommonMark measures fence indentation inside the containing block.
+    # A list item consumes its content indent, a quote consumes a fresh '>'.
+    quote = re.compile(r" {0,3}> ?")
+    item = re.compile(r" {0,3}(?:[-+*]|[0-9]{1,9}[.)])(?= |$)( *)")
+    containers = []
+    closer = None
+    for line in lines:
+        body = line.expandtabs(4).rstrip(" ")
+        for depth, indent in enumerate(containers):
+            if indent and (not body or body.startswith(" " * indent)):
+                body = body[indent:]
+            elif not indent and (match := quote.match(body)):
+                body = body[match.end():]
+            else:
+                # Leaving a container also ends its unclosed code fence.
+                del containers[depth:]
+                closer = None
+                break
+
+        if closer:
+            if closer.fullmatch(body):
+                closer = None
+            yield ""
+            continue
+
+        # Only prose can start nested items or quotes. A marker inside an
+        # example must never change the indentation of its closing fence.
+        while body:
+            if match := quote.match(body):
+                containers.append(0)
+                body = body[match.end():]
+            elif match := item.match(body):
+                spaces = len(match[1])
+                indent = match.start(1) + (spaces if 1 <= spaces <= 4 else 1)
+                containers.append(indent)
+                body = body[indent:]
+            else:
+                break
+        if marker := re.match(r" {0,3}(?:(`{3,})[^`]*$|(~{3,}))", body):
+            fence = marker[1] or marker[2]
+            closer = re.compile(r" {0,3}" + fence + fence[0] + r"*")
+            yield ""
+        else:
+            yield line
+
+
+def link_locations(text):
+    """Find inline destinations and reference definitions in unfenced text."""
     text = re.sub(r"`+[^`\n]*`+", "", text)
-    for match in re.finditer(r"\[[^\]\n]*\]\((?:<([^>\n]+)>|([^\s)]+)(?:\s+\"[^\"]*\")?)\)", text):
-        yield match.group(1) or match.group(2)
-    for match in re.finditer(r"(?m)^\s*\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))", text):
-        yield match.group(1) or match.group(2)
+    for pattern in (r"\[[^\]\n]*\]\((?:<([^>\n]+)>|([^\s)]+)(?:\s+\"[^\"]*\")?)\)",
+                    r"(?m)^[ \t]*\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))"):
+        line, previous = 1, 0
+        for match in re.finditer(pattern, text):
+            line += text.count("\n", previous, match.start())
+            previous = match.start()
+            yield line, match[1] or match[2]
+
+
+def markdown_links(text):
+    for _, target in link_locations("\n".join(prose_lines(text.splitlines()))):
+        yield target
 
 
 def site_routes(root, state, errors):
@@ -210,7 +265,7 @@ def ordinary_link_destination(root, document, target, routes):
     raise ValueError("missing declared site route")
 
 
-def inspect(root, require_complete=False):
+def inspect(root, require_complete=False, *, cleanup=False):
     root = Path(root).resolve()
     report = {"root": str(root), "status": "unregistered", "registration_status": "unregistered",
               "inventory_status": "failed", "documents": [], "exact_link_resolutions": [],
@@ -220,6 +275,11 @@ def inspect(root, require_complete=False):
                   "exact links check declared target/evidence files exist, not application logic or HTTP behavior",
                   "fragments and source-line contents/ranges are not verified; linked source files are not read"]}
     errors = report["errors"]
+    if cleanup:
+        backlinks, repeats = {}, {}
+        report["cleanup"] = {"backlinks": backlinks, "duplicate_lines": []}
+        report["limitations"].append("cleanup lists resolved Markdown references and exact repeated lines "
+                                     "as leads only; it cannot determine which content to keep or remove")
     if not root.is_dir():
         errors.append("repository root does not exist")
         return report
@@ -320,6 +380,10 @@ def inspect(root, require_complete=False):
 
     docs = root / "docs"
     paths = set(extra_files)
+    if cleanup:
+        # Restrict discovery to conventional guides, not e.g. README.old.md or nested trees.
+        entry = re.compile(r"(README|MANUAL|PROJECT-CONTEXT)(\.[a-z]{2}([-_][a-z0-9]{2,8})*)?\.md", re.I)
+        paths.update(p for p in root.iterdir() if entry.fullmatch(p.name) and p.is_file())
     if not contained(root, docs):
         errors.append("docs directory leaves repository")
     elif docs.exists():
@@ -345,11 +409,26 @@ def inspect(root, require_complete=False):
         is_context = isinstance(context, dict) and context.get("context") == rel
         if len(raw) > (8192 if is_context else 20480) or len(lines) > (150 if is_context else 300) or size["longest_line"] > 500:
             report["warnings"].append("consider splitting or reducing density: " + rel)
-        for target in markdown_links(text):
+        prose = list(prose_lines(lines))
+        if cleanup:
+            for number, line in enumerate(prose, 1):
+                body = line.strip()
+                if not body.startswith("#") and sum(c.isalnum() for c in body) >= 32:
+                    repeats.setdefault(body, []).append({"source": rel, "line": number})
+        for number, target in link_locations("\n".join(prose)):
             try:
-                link_destination(root, path, target, routes, exact_links, report["exact_link_resolutions"])
+                dest = link_destination(root, path, target, routes, exact_links, report["exact_link_resolutions"])
+                if cleanup:
+                    if target.startswith("#") and len(target) > 1:
+                        dest = path
+                    if dest and dest.suffix.lower() == ".md" and dest.is_file():
+                        key = dest.resolve().relative_to(root).as_posix()
+                        backlinks.setdefault(key, []).append({"source": rel, "line": number,
+                                                              "fragment": bool(urlsplit(target).fragment)})
             except (ValueError, OSError) as exc:
                 errors.append("{} -> {}: {}".format(rel, target, exc))
+    if cleanup:
+        report["cleanup"]["duplicate_lines"] = [group for group in repeats.values() if len(group) > 1]
     report["inventory_status"] = "failed" if errors else "passed"
     return report
 
@@ -358,8 +437,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--cleanup", action="store_true",
+                        help="Include common root guides, Markdown backlinks and repeated lines (read-only)")
     args = parser.parse_args()
-    result = inspect(args.root, args.require_complete)
+    result = inspect(args.root, args.require_complete, cleanup=args.cleanup)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 1 if result["errors"] else 0
 

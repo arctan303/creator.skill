@@ -1,4 +1,4 @@
 interface:
-  display_name: "Optional | Project knowledge"
-  short_description: "Keep project decisions, current docs and active work aligned."
-  default_prompt: "Use $project-knowledge to capture explicit project conventions, reconcile current documentation and retire superseded work while preserving historical evidence."
+  display_name: "Project knowledge and cleanup"
+  short_description: "Orient sessions, preserve decisions or reorganize docs."
+  default_prompt: "Use $project-knowledge for orientation, scoped updates to settled decisions or requested legacy documentation cleanup."

@@ -3,6 +3,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -84,6 +85,55 @@ class CheckDocsTests(unittest.TestCase):
             f.write("[broken](missing.md)\n")
         self.assertTrue(module.inspect(self.root)["errors"])
 
+    def test_indented_markers_cannot_hide_following_prose(self):
+        self.write("docs/topic.md", "# Topic\n")
+        for indent in ("    ", "\t", "  \t"):
+            for fence in ("~~~", "```"):
+                with self.subTest(indent=indent, fence=fence):
+                    body = indent + fence + "\n\n[body](gone.md)\n\n[ref]: topic.md#topic\n"
+                    self.write("docs/README.md", body)
+                    self.assertEqual(list(module.markdown_links(body)), ["gone.md", "topic.md#topic"])
+                    self.assertEqual(len(module.inspect(self.root)["errors"]), 1)
+                    result = module.inspect(self.root, cleanup=True)
+                    self.assertEqual(len(result["errors"]), 1)
+                    self.assertEqual(result["cleanup"]["backlinks"], {
+                        "docs/topic.md": [{"source": "docs/README.md", "line": 5, "fragment": True}]
+                    })
+
+    def test_fence_closes_only_with_valid_indent_character_and_length(self):
+        for fence in ("~~~~", "````"):
+            with self.subTest(fence=fence):
+                body = ("   " + fence + "md\n    " + fence + "\n" + fence[:-1] +
+                        "\n[example](bad.md)\n   " + fence * 2 + "\t\n[body](good.md)\n")
+                self.assertEqual(list(module.markdown_links(body)), ["good.md"])
+
+    def test_fences_use_the_list_items_relative_indentation(self):
+        self.write("docs/guide.md", "# Guide\n")
+        for item, indent in (("- Example", 2), ("1. Example", 3), ("12) Example", 4),
+                             ("-   Example", 4), ("- Outer\n  - Example", 4)):
+            for marker in ("~~~", "```"):
+                for opening, closing in ((indent, 4), (4, 4), (indent + 3, indent)):
+                    with self.subTest(item=item, marker=marker, opening=opening, closing=closing):
+                        body = (item + "\n\n" + " " * opening + marker + "md\n" +
+                                " " * indent + "[code](example.md)\n" + " " * closing + marker +
+                                "\n\n[body](gone.md)\n[ref]: guide.md\n")
+                        self.assertEqual(list(module.markdown_links(body)), ["gone.md", "guide.md"])
+                        self.write("docs/README.md", body)
+                        result = module.inspect(self.root, cleanup=True)
+                        self.assertEqual(len(result["errors"]), 1)
+                        self.assertIn("gone.md", result["errors"][0])
+                        self.assertEqual(result["cleanup"]["backlinks"]["docs/guide.md"],
+                                         [{"source": "docs/README.md", "line": len(body.splitlines()),
+                                           "fragment": False}])
+
+    def test_fences_end_with_their_containing_item_or_quote(self):
+        for block in ("- ~~~md\n  [sample](hidden.md)",
+                      "1. Example\n\n    ```\n    [sample](hidden.md)",
+                      "> ~~~\n> [sample](hidden.md)",
+                      "> - Example\n>\n>     ~~~\n>     [sample](hidden.md)\n>   ~~~"):
+            with self.subTest(block=block):
+                self.assertEqual(list(module.markdown_links(block + "\n\n[after](real.md)")), ["real.md"])
+
     def test_large_document_warns_without_failure(self):
         (self.root / "docs/README.md").write_text("text" * 6000, encoding="utf-8")
         self.state()
@@ -96,6 +146,102 @@ class CheckDocsTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         return path
+
+    def test_cleanup_indexes_legacy_entries_and_repeated_prose_without_writing(self):
+        clause = "确认后仍需开发独立曲库工具，分组预览通过后再开始上传，未知音源必须保留原始名称。"
+        other = "Preserve corrections across the next handoff and the following release."
+        self.write("README.md", "# Current\n" + clause + "\n\n  " + clause + "  \n")
+        self.write("MANUAL.md", other + "\n~~~md\n" + clause + "\n[bad](missing.md)\n~~~~\n")
+        self.write("PROJECT-CONTEXT.md", "# Draft\n" + other + "\n")
+        self.write("README.zh-CN.md", "短句\n短句\n```md\n" + other + "\n```\n")
+        self.write("README.old.md", "[bad](missing.md)\n")
+        self.write("README.private.md", "[bad](missing.md)\n")
+        self.write("private/README.md", "[bad](missing.md)\n")
+        self.write("docs/README.md", other.replace("next", "last") + "\n")
+        normal = module.inspect(self.root)
+        self.assertNotIn("cleanup", normal)
+        self.assertEqual([d["path"] for d in normal["documents"]], ["docs/README.md"])
+
+        def snapshot():
+            return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in self.root.rglob("*") if p.is_file()}
+        before = snapshot()
+        result = module.inspect(self.root, cleanup=True)
+        self.assertEqual(result["registration_status"], "unregistered")
+        self.assertEqual(result["errors"], [])
+        self.assertEqual({d["path"] for d in result["documents"]},
+                         {"docs/README.md", "README.md", "README.zh-CN.md", "PROJECT-CONTEXT.md", "MANUAL.md"})
+        self.assertCountEqual(result["cleanup"]["duplicate_lines"], [
+            [{"source": "README.md", "line": 2}, {"source": "README.md", "line": 4}],
+            [{"source": "MANUAL.md", "line": 1}, {"source": "PROJECT-CONTEXT.md", "line": 2}],
+        ])
+        self.assertNotIn(clause, json.dumps(result, ensure_ascii=False))
+        self.assertNotIn(other, json.dumps(result))
+        self.assertEqual(result, module.inspect(self.root, cleanup=True))
+        self.assertEqual(snapshot(), before)
+
+    def test_cleanup_tracks_inbound_links_through_a_merge_and_keeps_real_errors(self):
+        self.state()
+        self.write("docs/phase-A.md", "# Phase A\n")
+        self.write("docs/phase-B.md", "# Phase B\n")
+        self.write("README.md", "```md\n[x](docs/phase-A.md)\n```\n\n[a](docs/phase-A.md)\n")
+        self.write("docs/topic/plan.md", "`[a](../phase-A.md)`\n\n[b]: ../phase-B.md?hidden=123#section\n")
+        result = module.inspect(self.root, True, cleanup=True)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["cleanup"]["backlinks"], {
+            "docs/phase-A.md": [{"source": "README.md", "line": 5, "fragment": False}],
+            "docs/phase-B.md": [{"source": "docs/topic/plan.md", "line": 3, "fragment": True}],
+        })
+        self.assertNotIn("hidden", json.dumps(result))
+        for phase in ("A", "B"):
+            (self.root / ("docs/phase-" + phase + ".md")).unlink()
+        self.assertEqual(len(module.inspect(self.root, True, cleanup=True)["errors"]), 2)
+        self.write("docs/archive.md", "## A\n\n## B\n")
+        self.write("README.md", "[a](docs/archive.md#a)\n")
+        self.write("docs/topic/plan.md", "[b]: ../archive.md#b\n")
+        self.state(mappings=[dict(source="docs/phase-" + phase + ".md", action="merge",
+                                  targets=["docs/archive.md"], reason="Old evidence") for phase in ("A", "B")])
+        result = module.inspect(self.root, True, cleanup=True)
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(set(result["cleanup"]["backlinks"]), {"docs/archive.md"})
+        self.assertCountEqual(result["cleanup"]["backlinks"]["docs/archive.md"], [
+            {"source": "README.md", "line": 1, "fragment": True},
+            {"source": "docs/topic/plan.md", "line": 1, "fragment": True},
+        ])
+
+    def test_cleanup_cli_uses_site_routes_and_excludes_remote_and_source_links(self):
+        self.route_fixture()
+        self.write("src/app.py", "private source\n")
+        self.write("README.md", "[remote](https://example.org/docs/en)\n[src](src/app.py:1)\n")
+        command = [sys.executable, "-X", "utf8", "-B", str(SCRIPT), "--root", str(self.root),
+                   "--require-complete", "--cleanup"]
+        output = subprocess.check_output(command, encoding="utf-8")
+        links = json.loads(output)["cleanup"]["backlinks"]
+        self.assertEqual(set(links), {"web/docs/en/costs.md", "web/docs/en/index.md"})
+        self.assertEqual(links["web/docs/en/costs.md"], [
+            {"source": "web/docs/en/start.md", "line": 1, "fragment": False},
+            {"source": "web/docs/en/start.md", "line": 2, "fragment": True},
+        ])
+        self.assertNotIn("private source", output)
+
+    def test_cleanup_only_reads_inventory_and_respects_fragment_scope(self):
+        self.write("README.md", "[details](notes/old.md#details)\n[local](#home)\n"
+                   "[remote](https://example.org/#old)\n[placeholder](#)\n")
+        hidden = self.write("notes/old.md", "[internal](missing.md)\n")
+        self.write("docs/README.md", "[outside](../../other.md)\n")
+        original = Path.read_bytes
+
+        def guarded_read(path):
+            self.assertNotEqual(path.resolve(), hidden.resolve())
+            return original(path)
+
+        with mock.patch.object(Path, "read_bytes", guarded_read):
+            result = module.inspect(self.root, cleanup=True)
+        self.assertEqual(len(result["errors"]), 1)
+        self.assertIn("leaves repository", result["errors"][0])
+        self.assertEqual(result["cleanup"]["backlinks"], {
+            "README.md": [{"source": "README.md", "line": 2, "fragment": True}],
+            "notes/old.md": [{"source": "README.md", "line": 1, "fragment": True}],
+        })
 
     def test_directory_mapping_inventories_documents_and_finds_broken_links(self):
         self.write("public/guide/one.md", "[two](two.md)\n")

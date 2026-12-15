@@ -1,4 +1,4 @@
 interface:
   display_name: "Release preparation"
-  short_description: "Build and verify deliverables for the actual project ecosystem."
-  default_prompt: "Use $release-builder for this task, following the user language and effective project conventions."
+  short_description: "Build and verify release artifacts within authorization."
+  default_prompt: "Use $release-builder to prepare artifacts and verify the requested release scope. Publish only with explicit authorization."

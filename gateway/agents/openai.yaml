@@ -1,4 +1,4 @@
 interface:
   display_name: "Creator gateway / 工作流与设计适配"
-  short_description: "Install workflows or adapt design references to project rules."
-  default_prompt: "Use $creator for the requested installation or project-design adaptation. Preserve existing conventions and local edits; keep installation, adopted design rules and actual UI evidence separate."
+  short_description: "Install workflows or adapt the optional design library."
+  default_prompt: "Use $creator for the requested installation, upgrade or scenario library adaptation. Preserve local rules and keep these permissions separate."

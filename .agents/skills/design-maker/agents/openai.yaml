@@ -1,4 +1,4 @@
 interface:
   display_name: "Design prototype"
-  short_description: "Prototype important screens and interaction states when useful."
-  default_prompt: "Use $design-maker for this task, following the user language and effective project conventions."
+  short_description: "Create a wireframe, visual mockup or interactive prototype."
+  default_prompt: "Use $design-maker to deliver the requested artifact with realistic content and check the relevant states."

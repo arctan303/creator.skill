@@ -46,17 +46,28 @@ def prepare(destination, source_root=ROOT, definitions=SCENARIOS):
         for value in scenario["allowed_changes"]:
             safe_relative(value)
     # The requested directory is new and contains only this run's artifacts.
-    destination.mkdir(parents=True)
-    baseline = {"schema_version": 1, "scenarios": []}
     source_root = Path(source_root)
+    # The source checkout has VERSION, installed packages have .version.
+    version_file = source_root / ".version"
+    if not version_file.is_file() and (source_root / "scripts/build_release.py").is_file():
+        version_file = source_root / "VERSION"
+    version = version_file.read_text(encoding="utf-8").strip()
+    destination.mkdir(parents=True)
+    baseline = {"schema_version": 1, "workflow_version": version, "scenarios": []}
     for scenario in scenarios:
         work = destination / scenario["id"]
         work.mkdir()
         for name in ("AGENTS.md", "EVOLUTION.md"):
             shutil.copy2(source_root / name, work / name)
+        (work / ".version").write_text(version + "\n", encoding="utf-8")
         for name in (".agents/skills", ".creator/references"):
             shutil.copytree(source_root / name, work / name,
                             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        # Supply the same read-only inventory used by the installed skill.
+        # Never copy the runner, scoring tools or private scenario definitions.
+        checker = Path(".creator/scripts/check_docs.py")
+        (work / checker).parent.mkdir(parents=True)
+        shutil.copy2(source_root / checker, work / checker)
         for name, content in scenario["files"].items():
             target = work / safe_relative(name)
             if target.exists():
@@ -85,9 +96,20 @@ def inspect(destination):
                          if before.get(name) != after.get(name))
         unexpected = sorted(set(changed) - set(scenario["allowed_changes"]))
         missing = sorted(set(scenario["required_changes"]) - set(changed))
+        # A new registration in a fresh fixture has exactly one supplied baseline.
+        # Existing records and older runs may legitimately have a different one.
+        state = ".creator/docs-state.json"
+        problems = []
+        if data.get("workflow_version") and state in after and state not in before:
+            try:
+                current = json.loads((work / state).read_text(encoding="utf-8-sig"))
+                if not isinstance(current, dict) or current.get("workflow_version") != data["workflow_version"]:
+                    problems.append("new registration differs from supplied workflow version")
+            except (OSError, ValueError):
+                problems.append("unreadable new registration")
         result["scope_checks"].append({"id": scenario["id"], "changed": changed,
             "unexpected": unexpected, "missing_required": missing,
-            "passed": not unexpected and not missing})
+            "registration_errors": problems, "passed": not (unexpected or missing or problems)})
     return result
 
 

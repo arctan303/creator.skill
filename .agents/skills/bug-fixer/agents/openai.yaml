@@ -1,4 +1,4 @@
 interface:
   display_name: "Bug diagnosis"
-  short_description: "Reproduce failures and restore established expected behavior."
-  default_prompt: "Use $bug-fixer for this task, following the user language and effective project conventions."
+  short_description: "Diagnose failures and restore established behavior."
+  default_prompt: "Use $bug-fixer to identify the cause, restore expected behavior and verify the original failure."

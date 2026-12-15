@@ -2,11 +2,22 @@
 
 [简体中文](design-adaptation.zh-CN.md) · [Home](../README.md)
 
-Design adaptation and its scenario library are included in the [1.7.0 gateway](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0). Downloading the gateway does not install the workflow or change any project documents automatically.
+Design adaptation and its scenario library are included in the [1.8.0 gateway](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0). Downloading the gateway does not install the workflow or change any project documents automatically.
+
+## Work directly in the project
+
+Describe the intended result directly. The agent reads the project's adopted rules and exceptions and [uses real content and tasks](../.creator/references/project-design.md#design-from-the-task) to resolve gaps locally. No gateway invocation is needed.
+
+- “Dispatchers often edit the wrong platform on mobile. Fix this page and keep Save and Cancel.” Deliver the working page and check its layout and behavior.
+- “Prototype switching departures and retrying a failed save. Leave product code alone.” Deliver an interactive artifact and identify the simulation.
+- “Would large photo cards help here?” Assess the tradeoff without changing rules.
+- “Capture the narrow layout in our existing design guide.” Update that owner with scope and acceptance.
+
+The gateway retains the full scenario library for deeper adaptation or projects without an installed workflow. Unadopted references do not define acceptance. The remaining sections describe the optional gateway route.
 
 ## Use the gateway for an adaptation task
 
-Point your agent to the extracted 1.7.0 [creator gateway](../gateway/SKILL.md) and name the target project, requested surfaces and writable documents. Adaptation is a natural-language task, not an installer flag. It can run without installing the workflow into the target project.
+Point your agent to the extracted 1.8.0 [creator gateway](../gateway/SKILL.md) and name the target project, requested surfaces and writable documents. Adaptation is a natural-language task, not an installer flag. It can run without installing the workflow into the target project.
 
 For a new project:
 
@@ -50,7 +61,7 @@ Installation and adaptation are separate operations. The ownership-aware install
 
 ## Use the release gateway
 
-Download `creator-gateway.zip` from [release 1.7.0](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0), extract it to a temporary directory, and point your agent to its `SKILL.md`. The gateway contains the authoring library; `creator-workflow.zip` contains the small daily procedures for project installation. See the [quickstart](quickstart.md) if you also want to install or upgrade the workflow.
+Download `creator-gateway.zip` from [release 1.8.0](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0), extract it to a temporary directory, and point your agent to its `SKILL.md`. The gateway contains the authoring library; `creator-workflow.zip` contains the small daily procedures for project installation. See the [quickstart](quickstart.md) if you also want to install or upgrade the workflow.
 
 Use the selected extracted gateway explicitly, or inspect [gateway loading guidance](../gateway/references/cli-adapters.md) before deliberately updating an optional personal skill.
 

@@ -1,8 +1,16 @@
 # creator.skill delivery plan
 
-Current outcome: **1.7.0 published; sustained use and 1.8 feedback collection**. The reviewed [implementation](tasks/1.7-local-candidate-20261112.md) reached main by fast-forward and was published by [Release CI](https://github.com/arctan303/creator.skill/actions/runs/43172477410) at `edb39b531264b116d02ac2be7e6edf987bfdbe10`. See [release evidence](validation/1.7-release.md) for asset and installation checks. New observations belong to [1.8 feedback](workflow-1.8.md); [1.7 reports](workflow-1.7.md) are closed historical evidence. The receipt commit changes documentation only, not VERSION. No model A/B or UI rendering trial ran; installed projects and personal gateways remain unchanged.
+## Active work
 
-The [formal evaluation plan](tasks/workflow-eval-loop-20261112.md) is deferred and retained for possible 1.8 use, including its source appendix and baseline inventory. The [design adaptation/library task](tasks/design-library-20261111.md) is complete and included in 1.7.0. Public README/quickstarts now target 1.7.0. Completed 1.6 evidence below is historical and unchanged; its current-stage statements describe that delivery.
+2026-12-15 · The user authorized publishing 1.8.0 via the existing VERSION-triggered GitHub workflow on main. Validate the staged source, review what will be public, confirm the tag and download both packages. Check installation and upgrade in disposable projects. Preserve all user installations. Future work should start from actual field observations.
+
+The [reviewed implementation](workflow-1.8.md#local-workflow-update) covers FB18-002–007 on baseline `99ca377`. [Script checks and synthetic tasks](workflow-1.8.md#additional-verification) are separate from release verification and real use.
+
+## Completed 1.7.0 delivery
+
+The [reviewed implementation](tasks/1.7-local-candidate-20261112.md) was published by [Release CI](https://github.com/arctan303/creator.skill/actions/runs/43172477410) at `edb39b531264b116d02ac2be7e6edf987bfdbe10`. See [release evidence](validation/1.7-release.md) and [closed reports](workflow-1.7.md).
+
+The [formal evaluation plan](tasks/workflow-eval-loop-20261112.md) remains deferred. The [design adaptation and library task](tasks/design-library-20261111.md) shipped in 1.7.0. Current public setup instructions follow the release at the top of this plan.
 
 ## Completed 1.6.0 delivery
 

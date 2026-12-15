@@ -1,4 +1,4 @@
 interface:
   display_name: "Implementation"
-  short_description: "Implement authorized changes and verify the complete outcome."
-  default_prompt: "Use $dev-builder for this task, following the user language and effective project conventions."
+  short_description: "Implement and verify defined features, UI changes and fixes."
+  default_prompt: "Use $dev-builder to deliver this change under the effective requirements and check what the user experiences."

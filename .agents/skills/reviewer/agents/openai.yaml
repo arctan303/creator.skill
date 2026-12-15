@@ -1,4 +1,4 @@
 interface:
   display_name: "Independent review"
-  short_description: "Review concrete high-impact changes and requested scopes."
-  default_prompt: "Use $reviewer for this task, following the user language and effective project conventions."
+  short_description: "Assess concrete risks and evidence independently."
+  default_prompt: "Use $reviewer to independently check the requested scope, report material findings and identify evidence gaps."

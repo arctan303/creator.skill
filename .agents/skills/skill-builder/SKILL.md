@@ -1,6 +1,6 @@
 ---
 name: skill-builder
-description: Create or refactor creator.skill capabilities when an existing skill cannot cover the required boundary. Maintain concise triggers, shared contracts and meaningful regression cases.
+description: Create or refactor reusable skills, their triggers, contracts and regression cases.
 ---
 
 # 技能构建技能 (skill-builder)

@@ -2,7 +2,7 @@
 
 [简体中文](quickstart.zh-CN.md) · [Home](../README.md)
 
-This guide covers [release 1.7.0](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0). The older [1.5 release](https://github.com/arctan303/creator.skill/releases/tag/v1.5.0) uses different package names and [installation instructions](https://github.com/arctan303/creator.skill/blob/v1.5.0/README.md).
+This guide covers [release 1.8.0](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0). The older [1.5 release](https://github.com/arctan303/creator.skill/releases/tag/v1.5.0) uses different package names and [installation instructions](https://github.com/arctan303/creator.skill/blob/v1.5.0/README.md).
 
 ## Install the release
 
@@ -17,7 +17,7 @@ The first command previews changes; run the second after reviewing them. This do
 
 ## Build and install locally
 
-Alternatively, use a source checkout at tag `v1.7.0`, Python 3.10+, and an existing target project. These commands run from the creator.skill source directory. Replace the example project path with your own; on Linux or macOS use an absolute path such as `/home/you/projects/example`.
+Alternatively, use a source checkout at tag `v1.8.0`, Python 3.10+, and an existing target project. These commands run from the creator.skill source directory. Replace the example project path with your own; on Linux or macOS use an absolute path such as `/home/you/projects/example`.
 
 ```powershell
 python scripts/build_release.py
@@ -37,9 +37,9 @@ Start a **new session in the target project** after installation. The workflow v
 
 ## Upgrade an existing installation
 
-Download **both 1.7.0 ZIPs** and use the installer extracted from the **1.7.0 gateway**, with the same target root. The 1.6.0 installer can report false customization conflicts after Windows Git converts line endings; downloading only the new workflow ZIP does not update that installer.
+Download **both 1.8.0 ZIPs** and use the installer extracted from the **1.8.0 gateway**, with the same target root. The 1.6.0 installer can report false customization conflicts after Windows Git converts line endings; downloading only the new workflow ZIP does not update that installer.
 
-From 1.6.0, a valid `.creator/install-state.json` receipt supplies the existing ownership baseline, so no old baseline ZIP is needed. Use the release installation commands above. From 1.5, supply the matching old official ZIP for that host:
+From 1.6.0 or 1.7.0, a valid `.creator/install-state.json` receipt supplies the existing ownership baseline, so no old baseline ZIP is needed. Use the release installation commands above. From 1.5, supply the matching old official ZIP for that host:
 
 ```powershell
 python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-project" --package "creator-workflow.zip" --baseline-package "C:/downloads/creator.codex-1.5.0.zip"
@@ -71,14 +71,14 @@ If you know the installed Claude version, include `--claude-version 2.1.281` (or
 
 The optional `creator` gateway is a personal skill that installs or upgrades the workflow in the project you select. It is separate from a project's installed workflow.
 
-1. Download `creator-gateway.zip` from release 1.7.0, or build it from the same tagged source. Extract it to a temporary directory and inspect the contents. The ZIP root contains `SKILL.md`, `agents/`, `references/`, `scripts/`, and `design-library/`.
+1. Download `creator-gateway.zip` from release 1.8.0, or build it from the same tagged source. Extract it to a temporary directory and inspect the contents. The ZIP root contains `SKILL.md`, `agents/`, `references/`, `scripts/`, and `design-library/`.
 2. Copy those contents into `~/.codex/skills/creator/` for Codex or `~/.claude/skills/creator/` for Claude Code. The resulting directory must contain `creator/SKILL.md` and `creator/scripts/install_workflow.py`; do not add another nested `creator/` directory.
 3. If replacing a personal gateway, preserve and reconcile any local customization. Replace only the gateway's own files, not neighboring skills. The project installer does not update personal skill directories.
 4. Start a new host session, open the intended project, and ask:
 
 > Use the creator gateway to install the workflow from my local `creator-workflow.zip` in this project. Preview the changes, apply the unambiguous installation, and report the installed version and document status separately.
 
-For a 1.5 upgrade, also provide the matching old official baseline ZIP; 1.6.0 installations with a valid receipt do not need it. You can also ask the gateway to fetch release `v1.7.0` from GitHub; naming the version keeps the selected release explicit.
+For a 1.5 upgrade, also provide the matching old official baseline ZIP; 1.6.0 and 1.7.0 installations with a valid receipt do not need it. You can also ask the gateway to fetch release `v1.8.0` from GitHub; naming the version keeps the selected release explicit.
 
 The bundled installer can also be run directly as `python <gateway-directory>/scripts/install_workflow.py` with the same arguments shown above.
 
@@ -89,7 +89,13 @@ The bundled installer can also be run directly as `python <gateway-directory>/sc
 | Starting a product | “Help me define the first usable version of a shared reading list. Ask about who uses it and what they need; make routine technical choices yourself.” |
 | Changing an existing project | “Add CSV export to this results page using its existing permissions. Follow the current UI conventions and verify the result.” |
 | Continuing work | “Read the current project entry and active task. Check which previous evidence is still applicable, then continue the unfinished work.” |
+| First read | “Tell me who this project serves, which decisions matter, what is live and what remains. Read only.” |
+| Reorganizing old documentation | “Use project-knowledge to reorganize the project docs. Merge scattered records, preserve unique evidence and make the next step clear from the existing entry.” |
 | Correcting project knowledge | “AIWorker is retired. Update current requirements and tasks while preserving historical evidence. Do not restore the old feature.” |
+
+**Check the version.** An ordinary new conversation opens once with `Creovator · 1.8.0`. Strict formats and no-preamble requests skip the greeting. This identifies the instruction header only. It cannot certify skill discovery, application versions or documentation registration.
+
+When asked for advice, the agent should identify material drawbacks and better options up front. Discussion alone leaves the project unchanged. For [UI work or a prototype](design-adaptation.md), describe the screen, its users and their task. Explicit cleanup can reorganize registered docs, with an optional read-only `--cleanup` inventory. Ordinary maintenance can finish without a new record.
 
 You do not need to say “remember this” for an explicit project convention to be kept in the relevant document. Unconfirmed inferences remain candidates. A release convention such as a required checklist does not itself authorize a release. See the [illustrative continuity example](examples/project-continuity.md).
 

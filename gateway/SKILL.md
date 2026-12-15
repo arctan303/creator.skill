@@ -1,6 +1,6 @@
 ---
 name: creator
-description: Install or upgrade creator.skill, or adapt scenario design references into new or existing project conventions while preserving local decisions. 安装升级工作流，或按项目裁切、合并设计准则，保留本地约定。
+description: Install or upgrade creator.skill, or adapt its optional design library to a project. 安装升级工作流或裁切设计参考库。
 ---
 
 # Creator gateway / 工作流与设计适配入口
@@ -9,7 +9,7 @@ description: Install or upgrade creator.skill, or adapt scenario design referenc
 
 - **Install/upgrade:** follow the installation workflow below. Installation permission does not include rewriting project design documents.
 - **Establish/adapt/enrich project design:** read the [shared adaptation procedure](../.creator/references/design-adaptation.md), then the [scenario library index](../design-library/README.md) and only applicable modules. Reuse installed design-brief-builder for design decisions and project-knowledge for reconciliation when available and consistent with the procedure; otherwise perform that same procedure here. A design-only request does not require or authorize workflow installation.
-- **Ordinary UI development/repair:** use the project's adopted rules and [reading procedure](../.creator/references/project-design.md); do not load the scenario library or regenerate conventions as a side effect.
+- **Ordinary UI work:** start with [project design](../.creator/references/project-design.md). Solve scoped design gaps locally. The project can define its own rules without invoking this gateway. Do not load the library during routine implementation or treat its examples as requirements.
 
 设计适配可用于新项目，也可补充已有准则。先读取项目文档、逐层适用引用、真实组件与有效例外，再把相关参考转成本项目的具体规则。保留原文件、语言和约定；资料升级不会自动改变项目准则。只在必要未决体验边界处提问，已有充分依据时直接完成授权范围。
 

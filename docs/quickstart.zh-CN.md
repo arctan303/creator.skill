@@ -2,7 +2,7 @@
 
 [English](quickstart.md) · [首页](../README.zh-CN.md)
 
-本页适用于 [1.7.0 Release](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0)。旧版 [1.5](https://github.com/arctan303/creator.skill/releases/tag/v1.5.0) 使用不同包名与[安装说明](https://github.com/arctan303/creator.skill/blob/v1.5.0/README.md)。
+本页适用于 [1.8.0 Release](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0)。旧版 [1.5](https://github.com/arctan303/creator.skill/releases/tag/v1.5.0) 使用不同包名与[安装说明](https://github.com/arctan303/creator.skill/blob/v1.5.0/README.md)。
 
 ## 安装发布版
 
@@ -17,7 +17,7 @@ python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-proje
 
 ## 本地构建与安装
 
-也可以使用标签 `v1.7.0` 的源码检出、Python 3.10+ 和已存在的目标项目自行构建。以下命令在 creator.skill 源码目录执行。请替换示例项目路径；Linux 或 macOS 可使用 `/home/you/projects/example` 等绝对路径。
+也可以使用标签 `v1.8.0` 的源码检出、Python 3.10+ 和已存在的目标项目自行构建。以下命令在 creator.skill 源码目录执行。请替换示例项目路径；Linux 或 macOS 可使用 `/home/you/projects/example` 等绝对路径。
 
 ```powershell
 python scripts/build_release.py
@@ -37,9 +37,9 @@ python scripts/install_workflow.py --root "C:/path/to/your-project" --package "d
 
 ## 升级已有安装
 
-下载 **1.7.0 的两个 ZIP**，使用 **1.7.0 网关中解压出的安装器**和原目标目录。1.6.0 旧安装器可能在 Windows Git 转换换行符后误报本地定制冲突；只下载新工作流 ZIP 不会更新该安装器。
+下载 **1.8.0 的两个 ZIP**，使用 **1.8.0 网关中解压出的安装器**和原目标目录。1.6.0 旧安装器可能在 Windows Git 转换换行符后误报本地定制冲突；只下载新工作流 ZIP 不会更新该安装器。
 
-从 1.6.0 升级时，有效的 `.creator/install-state.json` 安装回执已提供文件归属基线，无须旧基线 ZIP，直接使用上方发布版安装命令。从 1.5 升级时，仍需提供与原宿主匹配的旧官方 ZIP：
+从 1.6.0 或 1.7.0 升级时，有效的 `.creator/install-state.json` 安装回执已提供文件归属基线，无须旧基线 ZIP，直接使用上方发布版安装命令。从 1.5 升级时，仍需提供与原宿主匹配的旧官方 ZIP：
 
 ```powershell
 python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-project" --package "creator-workflow.zip" --baseline-package "C:/downloads/creator.codex-1.5.0.zip"
@@ -71,14 +71,14 @@ python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-proje
 
 可选的 `creator` gateway 是个人技能，用于在你选定的项目中安装或升级工作流。个人入口与项目内工作流是两项独立安装。
 
-1. 下载 1.7.0 Release 的 `creator-gateway.zip`，或从同一标签源码构建；先解压到临时目录并核对内容。ZIP 根目录直接包含 `SKILL.md`、`agents/`、`references/`、`scripts/` 和 `design-library/`。
+1. 下载 1.8.0 Release 的 `creator-gateway.zip`，或从同一标签源码构建；先解压到临时目录并核对内容。ZIP 根目录直接包含 `SKILL.md`、`agents/`、`references/`、`scripts/` 和 `design-library/`。
 2. 将这些内容放入 Codex 的 `~/.codex/skills/creator/` 或 Claude Code 的 `~/.claude/skills/creator/`。最终应存在 `creator/SKILL.md` 和 `creator/scripts/install_workflow.py`，不要再嵌套一层 `creator/`。
 3. 更新已有个人入口时，保留并核对本地定制。只替换 gateway 自身文件，不触碰相邻技能。项目安装器不会更新个人技能目录。
 4. 重启宿主会话，打开目标项目，然后提出：
 
 > 使用 creator gateway，从我提供的本地 `creator-workflow.zip` 安装当前项目的工作流。预览变更，执行没有歧义的安装，并分别报告工作流版本与文档状态。
 
-从 1.5 升级时，同时提供匹配的旧官方基线包；有有效回执的 1.6.0 安装无须提供。也可以让 gateway 从 GitHub 获取 `v1.7.0`，明确版本可避免选错发布资产。
+从 1.5 升级时，同时提供匹配的旧官方基线包；有有效回执的 1.6.0 或 1.7.0 安装无须提供。也可以让 gateway 从 GitHub 获取 `v1.8.0`，明确版本可避免选错发布资产。
 
 也可直接执行 gateway 随包的安装器：`python <gateway目录>/scripts/install_workflow.py`，参数与前文相同。
 
@@ -89,7 +89,13 @@ python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-proje
 | 新产品 | “帮我确定共享阅读清单的第一个可用版本。问清用户和用途，常规技术选择由你决定。” |
 | 修改已有项目 | “在这个结果页增加 CSV 导出，沿用已有权限和界面约定，并验证结果。” |
 | 继续工作 | “读取当前项目入口与活跃任务，核对之前哪些证据仍有效，然后继续未完成的工作。” |
+| 新会话了解项目 | “先只读了解项目，告诉我为谁解决什么问题、关键取舍、已交付内容和待办。” |
+| 彻底整理旧资料 | “用 project-knowledge 把现有项目文档彻底整理好，合并零散记录，保留独有证据，让下一次会话从原入口就知道该做什么。” |
 | 纠正项目知识 | “AIWorker 已退役。更新当前需求和任务，保留历史证据，不恢复旧功能。” |
+
+**辨认版本。** 普通新对话以 `Creovator · 1.8.0` 开场一次。严格格式或要求直接给结果时省略。招呼只标识指令头，不能证明所有技能已加载。项目版本、文档登记版本和指令版本各有用途。
+
+问“这个方案好吗”时，助手应先说出会影响选择的弊端和替代办法。讨论不自动改项目。要[直接做界面或原型](design-adaptation.zh-CN.md)，说明页面、使用者和要解决的问题即可。明确要求整理旧资料时，可用 `--cleanup` 只读盘点后重组已登记项目。小修无需逐次建档。
 
 明确的项目约定会写入相关文档，不必额外说“记住这个”。未经确认的推断仍作为候选；规定发版检查清单，不等于授权执行发布。查看[连续性示例](examples/project-continuity.zh-CN.md)。
 

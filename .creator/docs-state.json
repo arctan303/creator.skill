@@ -3,7 +3,7 @@
   "docs_schema_version": 1,
   "workflow_version": "1.7.0",
   "status": "complete",
-  "verified_at": "2026-11-12",
+  "verified_at": "2026-12-14",
   "entrypoints": {
     "context": "docs/README.md",
     "spec": "docs/workflow-1.8.md",
@@ -16,15 +16,13 @@
       "targets": [
         "docs/workflow-optimization.md"
       ],
-      "reason": "Preserve 1.5 evidence as explicitly historical; current 1.6 work has its own entry."
+      "reason": "Preserve 1.5 as history. Later delivery records have their own scopes."
     }
   ],
   "pending": [],
   "evidence": [
-    "docs/workflow-1.6.md records scoped reconciliation, tests, independent review and verified v1.6.0 publication.",
-    "docs/README.md is the sole source-project current-state entry; 1.5 evidence is explicitly historical.",
-    "The docs checker validates registration and links; semantic scope was reconciled separately. It does not certify release or live-host behavior.",
-    "docs/workflow-1.7.md is the closed 1.7 historical record; docs/workflow-1.8.md owns new real-use feedback and the eight 1.7.0 observation areas, with installed package_sha256 prefixes recorded by the assistant.",
-    "2026-11-12: 1.7.0 published at edb39b531264b116d02ac2be7e6edf987bfdbe10 by successful Release run 43172477410. docs/validation/1.7-release.md owns publication, asset and temporary-install evidence with explicit limits. Current stage: sustained use and 1.8 feedback. Formal evaluation remains deferred for possible 1.8 use. No sibling installation, personal gateway update or About changes; this authorization does not cover another release. Complete here means documentation registration, not model/UI/live Claude Code/long-term acceptance."
+    "docs/README.md is the source project's only current-state entry. docs/DEV-PLAN.md links current work and previous deliveries.",
+    "docs/workflow-1.8.md owns current development and reports. docs/workflow-1.7.md is closed. docs/validation/1.7-release.md records the published baseline and asset checks.",
+    "Registration and local navigation were checked independently of workflow behavior, deployment and formal model evaluation."
   ]
 }

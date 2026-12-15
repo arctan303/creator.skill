@@ -112,9 +112,13 @@ def write_release_manifest(stage, skills, version):
 
 
 def build_workflow(stage, skills, version):
-    stage.mkdir()
     policy = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    write_text(stage / "AGENTS.md", "> Workflow version / 工作流版本: " + version + "\n\n" + policy)
+    prefix = "> Workflow version / 工作流版本: "
+    header, _, body = policy.partition("\n")
+    if not header.startswith(prefix) or not header[len(prefix):].strip() or prefix in body:
+        raise ValueError("Expected one workflow version header at the start of AGENTS.md")
+    stage.mkdir()
+    write_text(stage / "AGENTS.md", prefix + version + "\n" + body)
     shutil.copyfile(REPO_ROOT / "EVOLUTION.md", stage / "EVOLUTION.md")
     for name in ("references", "scripts", "tests"):
         copy_tree(REPO_ROOT / ".creator" / name, stage / ".creator" / name)

@@ -1,54 +1,42 @@
 ---
 name: project-knowledge
-description: Maintain current project knowledge, capture explicit design and release conventions during ordinary work, reconcile superseded decisions, and retire obsolete tasks without losing historical evidence. Use for scoped knowledge upkeep or authorized documentation cleanup, not for inventing product decisions or changing global workflow policy.
+description: Orient a new session, reconcile project decisions or reorganize legacy documentation.
 ---
 
 # Project knowledge
 
 ## Purpose
 
-Keep the project's current state, effective expectations and active work easy to recover. Capture useful project conventions from ordinary collaboration without requiring a separate “remember this” request. Preserve one authoritative home for each rule and the evidence for changes.
+Help the next session recover the project's purpose, governing choices, verified delivery and live work without reconstructing them from old chats or logs.
 
 ## Trigger
 
-- The user states or corrects a project design, development or release convention during an authorized task.
-- Implemented or verified work changes the relevant current-state entry, limitation or task status.
-- A capability or decision is replaced or removed, affecting current documentation or unfinished work.
-- The user requests repository orientation, documentation reconciliation, cleanup or migration. Orientation is read-only unless editing is also authorized.
+Choose by the user's requested outcome.
 
-Do not run a repository-wide sweep on every turn. Update only the affected scope at meaningful decisions, handoffs or milestones. A transient tool failure belongs in the task; a workflow defect belongs to `self-evolver`. New product choices still belong to the product/design skills.
+- **Orientation** (“先了解项目”, “还有什么没做”) is read-only. If the verified entry answers the question, stop there. Follow a link only for a material gap or conflict. Do not drill into receipts just because the overview links them.
+- **Everyday upkeep** covers explicit decisions, changed behavior, stale references and handoffs. Questions, tentative ideas and challenges alone never supersede adopted rules. Update only what changed. A small fix may need no document edit.
+- **Full cleanup** (“把旧项目的资料彻底整理一下”, “整理仓库文档”, migration) authorizes substantive reorganization of the requested project knowledge. Follow the [cleanup guide](../../../.creator/references/docs-migration-1.5.md) even when registration says complete. A request for advice, an audit or installation alone does not authorize edits.
 
 ## Required context
 
-- Repository instructions, working-tree changes and the user's effective scope, authorization and restrictions.
-- Registered entrypoints in `.creator/docs-state.json`, or verified equivalent README, MANUAL or PROJECT-CONTEXT files.
-- The affected current rules, relevant active tasks and evidence; historical material only when needed to resolve a replacement or source.
-- The user's actual statement or a stable task/decision reference. Distinguish it from an inference and from observed implementation.
+Check instructions, working changes, authorization and the registered context or actual project entry. Read relevant decisions, requirements, design and active work. Follow history for a specific question or as part of an authorized inventory. Never treat a missing registry as an empty project.
 
 ## Workflow
 
-1. Identify the narrow knowledge change and its existing owner. Reuse Design-Principles, Design-Brief, Development-Release or their equivalents; do not create a universal memory file containing copies of them.
-2. Classify the information as an explicit project convention, a verified project fact, an inferred candidate, or a task-specific authorization/constraint. Preserve its scope and source. Clear project conventions can be captured immediately; frequency is not a prerequisite. Inferences remain candidates and do not become user decisions through repetition or silence.
-3. Reconcile current clauses in place, including affected references and exceptions. Record what replaces or withdraws the old clause. Retain the original historical outcome and unknowns; do not merely append an opposite rule.
-4. For affected tasks, decide current applicability separately from historical implementation, validation, review and release. Removed capabilities close obsolete validation obligations as retired, not passed. For partial replacement, retain the still-effective outcomes and obligations with their actual evidence.
-5. Update verified current facts and relevant active-plan links after implementation or verification. Keep unimplemented requirements explicit. Use a small entrypoint/index with links; keep detailed decisions, commands and evidence in their existing homes.
-6. At an authorized cleanup or milestone, consolidate only the affected material, preserve unique evidence and repair navigation. Do not delete a document because it is old, large or unreferenced. Do not alter concurrent work, sibling projects or global preferences without scope authorization.
-   For design-library adaptation, follow the [shared procedure](../../../.creator/references/design-adaptation.md): reconcile chosen decisions into existing project owners, retain local exceptions and provenance, and keep unadopted or newer library material from becoming runtime policy. Design-brief-builder owns unresolved design choices; this skill owns knowledge reconciliation.
-7. Check relevant structure and links, then review the meaning of the changes: no invented decisions, resurrected retired tasks, lost live requirements or inflated evidence. Follow the user's language and the existing document's language. Briefly report the actual update and any material uncertainty.
+1. Establish who uses the project, which choices govern this task, what is live versus local and what remains. Preserve uncertainty where the project has no agreed priority. For orientation, report and stop.
+2. For cleanup, inventory the whole requested scope before reorganizing it. For upkeep, trace only the changed topic. Use the [ownership and replacement rules](references/stage-contract.md) to separate confirmed decisions, verified facts, proposals and one-time permissions.
+3. Reconcile effective clauses and their consumers. Carry a correction's purpose and scope into the relevant rule and observable acceptance criteria. Remove obsolete instructions from live paths. Keep pending requirements, valid exceptions and actual historical outcomes.
+4. During cleanup, perform the needed moves, merges, splits, archival and reference repairs. Rebuild a concise entry and live plan using existing owners. Do not stop at a list of findings, a new index or a registration change. Work around uncertain or concurrently edited items.
+5. Check the changed navigation and decisions from the normal entry. Can the next reader proceed without reopening retired work or overlooking a valid gap? Verify preserved evidence and report unresolved items accurately.
 
 ## Output
 
-- Updated authoritative project documents and lightweight navigation, only where necessary.
-- Traceable sources, applicability, replacement/exception relationships and evidence boundaries for affected rules or tasks.
-- Concise handoff with what changed, what is current, remaining live work and checks actually performed. No-change orientation may return only the findings.
+Return a concise orientation or the actual changes, relevant evidence and remaining gaps. Reuse maintained files. Do not produce a parallel memory tree, per-turn receipts or a fresh report for each cleanup.
 
 ## Stop or escalate
 
-- A conflict cannot be resolved without choosing new user-visible behavior: retain the uncertainty and involve the product/design skill; continue independent authorized work.
-- A convention's broader scope is only inferred: keep it a candidate. Do not promote project preferences across repositories or into global workflow rules without authorization.
-- Read-only scope, unknown document ownership or concurrent changes prevent a safe edit: preserve the material and explain the specific gap.
-- Never persist secrets or unnecessary personal data. Remembering a release procedure does not authorize the next release, production migration or other external action.
+Investigate before asking. Only a consequential unresolved choice or missing authority stops its dependent action. Preserve unique evidence, unowned material and unrelated edits. Documentation cleanup grants no authority to change business behavior, wipe data, rewrite Git history or update other projects. Never store secrets or private transcripts.
 
 ## References
 
-Read [stage-contract.md](references/stage-contract.md) for classification, retirement and examples. The shared [project knowledge reference](../../../.creator/references/project-knowledge.md) describes document ownership and checker declarations. Apply the [workflow contract](../../../.creator/references/workflow-contract.md) within the current task's scope.
+For edits, use the [shared contract](../../../.creator/references/workflow-contract.md) for experience, removal and review boundaries. Consult the [checker reference](../../../.creator/references/project-knowledge.md) when needed. Explicit design adaptation follows the [shared procedure](../../../.creator/references/design-adaptation.md). Product/design skills own new choices, and self-evolver owns workflow defects.

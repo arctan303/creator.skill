@@ -1,6 +1,6 @@
 ---
 name: self-evolver
-description: Merge demonstrated workflow failures and user corrections into evidence-backed rule improvements. Project preferences belong to project-knowledge, not global rule evolution.
+description: Improve workflow rules on request or after a demonstrated process failure.
 ---
 
 # 自进化技能 (self-evolver)

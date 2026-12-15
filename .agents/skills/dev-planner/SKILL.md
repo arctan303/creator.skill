@@ -1,6 +1,6 @@
 ---
 name: dev-planner
-description: Plan a clear outcome as a short task or dependent phases. Reuse active plans; use phases when requested or when deliverables need separate acceptance.
+description: Plan work on request or when dependent deliverables need separate acceptance.
 ---
 
 # 开发计划

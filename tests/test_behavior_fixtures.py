@@ -24,6 +24,9 @@ class BehaviorFixtureTests(unittest.TestCase):
         for task in paths:
             root = Path(task).parent
             self.assertTrue((root / "AGENTS.md").is_file())
+            self.assertEqual(["check_docs.py"], [p.name for p in (root / ".creator/scripts").iterdir()])
+            self.assertEqual((ROOT / ".creator/scripts/check_docs.py").read_bytes(),
+                             (root / ".creator/scripts/check_docs.py").read_bytes())
             self.assertFalse((root / ".creator/tests").exists())
             self.assertFalse((root / "baseline.private.json").exists())
             self.assertFalse(any(p.name in ("cases.json", "scenarios.json") for p in root.rglob("*")))
@@ -47,6 +50,22 @@ class BehaviorFixtureTests(unittest.TestCase):
         behavior.prepare(self.output)
         with self.assertRaises(ValueError):
             behavior.prepare(self.output)
+
+    def test_new_registration_cannot_copy_an_unrelated_guide_version(self):
+        path = Path(self.temp.name) / "versions.json"
+        state = ".creator/docs-state.json"
+        path.write_text(json.dumps({"scenarios": [{
+            "id": "register", "files": {}, "input": "Register project documentation.",
+            "allowed_changes": [state], "required_changes": [state],
+        }]}), encoding="utf-8")
+        behavior.prepare(self.output, definitions=path)
+        project = self.output / "register"
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertEqual((project / ".version").read_text(encoding="utf-8").strip(), version)
+        for value, expected in [("0.0.0", False), (version, True)]:
+            (project / state).write_text(json.dumps({"workflow_version": value}), encoding="utf-8")
+            item = behavior.inspect(self.output)["scope_checks"][0]
+            self.assertEqual(item["passed"], expected)
 
     def test_traversal_rejected_before_any_output(self):
         definitions = Path(self.temp.name) / "bad.json"

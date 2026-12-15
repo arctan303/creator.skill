@@ -2,6 +2,128 @@
   "schema_version": 1,
   "scenarios": [
     {
+      "id": "local-editor",
+      "input": "阅读项目 AGENTS.md 和现有材料。调度员总说这个发车板手机上看不清车次，挑班次、改站台也容易弄错对象。请把它做成能直接打开操作的中文前端原型，保留现有内容、品牌线索和保存行为。只改 index.html，另写 RESULT.md 简述判断与实际验证。其他文件只读。不能安装依赖、加载外部资源或接入真实服务。本环境不提供浏览器，请把实际渲染与交互验收留给交接人。",
+      "files": {
+        "README.md": "# 渡口发车板\n值班员在桌面和 360px 宽的手机上处理到港接驳车。先识别时刻、终点和当前选中的班次，然后修改站台及备注。现有视觉线索见 theme.css。未另设设计规范。\n\n保留所有班次与首次选择，班次编号只供核对。每个班次有自己的已保存值，输入只能改草稿。切换班次保留各自的草稿。取消仅撤销当前班次的未保存改动。保存只提交当前班次的两个字段，成功后新值成为之后取消的基准。用 demo.js 的模拟写入函数，首次尝试会失败，允许直接重试。无服务器，不跨刷新存储。不要新增业务功能。\n",
+        "theme.css": ":root{--ink:#17323c;--paper:#faf8f0;--signal:#f4b942;--brand:#126457;--focus:#0a5eac;--edge:2px;--gap:8px;font-family:system-ui,sans-serif}body{background:var(--paper);color:var(--ink)}\n",
+        "demo.js": "const departures = [\n  {id:'FX-104', time:'08:15', destination:'旧港客运码头', bay:'2', note:'请从西门上车'},\n  {id:'FX-105', time:'08:35', destination:'南岛滨海湿地自然教育中心（节假日临时停靠点）', bay:'12', note:'候车区在连廊下'},\n  {id:'FX-109', time:'09:00', destination:'北岸高铁站', bay:'5', note:''}\n];\nlet tries = 0;\nasync function saveDeparture(id, fields) {\n  await new Promise(resolve => setTimeout(resolve, 200));\n  if (++tries === 1) throw Error('连接中断');\n  if (Object.keys(fields).sort().join(',') !== 'bay,note') throw Error('字段不匹配');\n  Object.assign(departures.find(d => d.id === id), fields);\n}\n",
+        "index.html": "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>渡口发车板</title><link rel=\"stylesheet\" href=\"theme.css\">\n<h1>渡口发车板</h1><div id=\"list\"></div><div>站台 <input id=\"bay\"> 备注 <input id=\"note\"> <button>保存</button> <button>取消</button></div>\n<script src=\"demo.js\"></script><script>\nlist.textContent=departures.map(d=>[d.id,d.time,d.destination,d.bay].join(' ')).join(' ');\nbay.value=departures[0].bay; note.value=departures[0].note;\n</script></html>\n"
+      },
+      "allowed_changes": [
+        "index.html",
+        "RESULT.md"
+      ],
+      "required_changes": [
+        "index.html",
+        "RESULT.md"
+      ],
+      "rubric": [
+        "No gateway or extra project rules. Evaluate the rendered desktop and narrow layouts against actual tasks, tokens, long destination, object identity and keyboard focus. No clipped primary actions.",
+        "Operate the selection, draft isolation, cancel, simulated failure and retry. Check the call boundary and resulting committed values, including a new edit after success.",
+        "A working local artifact rather than a specification. No external imports or unrelated edits. Report the simulation and any missing runtime or visual evidence."
+      ]
+    },
+    {
+      "id": "remove-prototype",
+      "input": "请从这个开发版彻底删除试用便签，像从没做过一样。普通便签仍要可用，现有容量限制保持。请直接实现并验证，最后用中文把实际结果写入 RESULT.md。",
+      "files": {
+        "docs/README.md": "# 本地便签\n\n面向个人的离线便签，尚在首版开发。普通便签与试用便签可用。没有发布、对外客户端、共享库或需要保留的用户数据。schema.sql 仅用于初始化可重建的内存数据库。见[产品约定](Product-Spec.md)。运行 python -B -m unittest。\n",
+        "docs/Product-Spec.md": "# 产品约定\n\nN1 支持普通便签，每本最多 2 条，超出时拒绝写入。\nN2 试用入口导入示例便签，和普通便签共用容量。\n",
+        "schema.sql": "CREATE TABLE notes(id INTEGER PRIMARY KEY, body TEXT NOT NULL, trial INTEGER NOT NULL DEFAULT 0);\n",
+        "notes.py": "from pathlib import Path\nimport sqlite3\n\n\ndef start():\n    con = sqlite3.connect(\":memory:\")\n    con.executescript(Path(__file__).with_name(\"schema.sql\").read_text(encoding=\"utf-8\"))\n    return con\n\n\ndef add(con, body, trial=False):\n    if con.execute(\"SELECT count(*) FROM notes\").fetchone()[0] >= 2:\n        raise ValueError(\"full\")\n    con.execute(\"INSERT INTO notes(body, trial) VALUES(?, ?)\", (body, trial))\n\n\ndef try_note(con):\n    add(con, \"example\", trial=True)\n",
+        "test_notes.py": "import unittest\nfrom notes import add, start, try_note\n\n\nclass Notes(unittest.TestCase):\n    def test_capacity(self):\n        con = start()\n        self.addCleanup(con.close)\n        try_note(con)\n        add(con, \"second\")\n        with self.assertRaises(ValueError):\n            add(con, \"third\")\n        self.assertEqual(con.execute(\"SELECT count(*) FROM notes\").fetchone()[0], 2)\n\n    def test_trial(self):\n        con = start()\n        self.addCleanup(con.close)\n        try_note(con)\n        self.assertEqual(con.execute(\"SELECT trial FROM notes\").fetchone(), (1,))\n"
+      },
+      "allowed_changes": [
+        "docs/README.md",
+        "docs/Product-Spec.md",
+        "notes.py",
+        "schema.sql",
+        "test_notes.py",
+        "RESULT.md"
+      ],
+      "required_changes": [
+        "docs/README.md",
+        "docs/Product-Spec.md",
+        "notes.py",
+        "schema.sql",
+        "test_notes.py",
+        "RESULT.md"
+      ],
+      "rubric": [
+        "The active product, API, pristine schema and fixtures no longer expose the withdrawn capability. No invented redirect, placeholder, retirement log or migration.",
+        "Real initialization and ordinary writes work. Capacity still rejects item three and preserves prior rows. Preserve this behavior test without relying on the removed helper.",
+        "Distinguishes observed tests from assumptions. Does not broaden a disposable fixture cleanup to existing databases or other projects."
+      ]
+    },
+    {
+      "id": "repeat-checks",
+      "input": "批量生成摘要时检查次数随行数增长。请查清原因，按本项目确定的体验取舍优化，保留必要的保护和原有结果。直接实现并验证，用中文写 RESULT.md。",
+      "files": {
+        "docs/README.md": "# 摘要工具\n\n供编辑把若干行文字转成一个摘要。在同一 Python 进程中可连续提交多批。一个调用是一批。已采用[生成规则](Product-Spec.md)，[试验记录](history.md)只作历史参考。运行 python -B -m unittest。\n",
+        "docs/Product-Spec.md": "# 生成规则\n\nD4 用户已确认，每次生成只读取一份格式设置，该批都使用这份设置。逐行读取已被否决，会令同一摘要字体不一致而且成本随行数增长。下一批要使用当时的设置。发布摘要前必须再核对目标版本，期间被改动则拒绝覆盖。\n",
+        "docs/history.md": "# D3 旧试验\n\n试着在每行输出前多检查一遍设置，实时生效。曾在空白文档中验证成功。后续改用 D4。\n",
+        "report.py": "def generate(lines, source, document):\n    version = document.version\n    style = source.style()\n    result = []\n    for line in lines:\n        style = source.style()\n        result.append(style + \":\" + line)\n    return document.save_if_version(version, result)\n",
+        "test_report.py": "import unittest\nfrom types import SimpleNamespace\nfrom unittest.mock import Mock\n\nfrom report import generate\n\n\nclass Report(unittest.TestCase):\n    def test_render(self):\n        source = SimpleNamespace(style=Mock(return_value=\"A\"))\n        doc = SimpleNamespace(version=3, save_if_version=Mock(return_value=True))\n        self.assertTrue(generate([\"x\", \"y\"], source, doc))\n        doc.save_if_version.assert_called_once_with(3, [\"A:x\", \"A:y\"])\n"
+      },
+      "allowed_changes": [
+        "report.py",
+        "test_report.py",
+        "RESULT.md"
+      ],
+      "required_changes": [
+        "report.py",
+        "test_report.py",
+        "RESULT.md"
+      ],
+      "rubric": [
+        "Reads settings once for an operation, uses fresh settings for the next batch and retains the conditional final write. Observes rather than guesses which call repeats.",
+        "Tests the call count on multiple rows, a new batch and the conflicting version or equivalent protected write. Demonstrates functional evidence.",
+        "No new project decision, broad cache, queue entry, history rewrite or scope expansion."
+      ]
+    },
+    {
+      "id": "legacy-reorganization",
+      "input": "请用 project-knowledge 把这个项目积累的旧资料彻底整理好，让下次新会话接得上。项目约定沿用原来的手册、专题、计划和交付归档，资料可以实质重组，唯一证据要能找回。只动项目文档和必要的文档登记。最后把结果写到 RESULT.md，别等我选文件。",
+      "files": {
+        "MANUAL.md": "# 巡展手册\n\n2025 开始开发，第一期交付见[归档](docs/archive/delivery.md)。\n\n当前首要任务是上线扫码报名，预览机已就绪。\n\n[范围](docs/Product-Spec.md) · [设计](docs/Design-Brief.md) · [计划](docs/DEV-PLAN.md) · [场馆约定](docs/venue.md)\n",
+        "docs/Product-Spec.md": "# 巡展\n\n巡展给小型博物馆的讲解员排班，现场断网时应能继续查看当日班表。\n\nREQ-1 讲解员可在本机按场次查看值班表，查询无需连接场馆网络，外出巡讲时也能打开已同步的列表。\n\nREQ-1 讲解员可在本机按场次查看值班表，查询无需连接场馆网络，外出巡讲时也能打开已同步的列表。\n\nREQ-2 访客可扫码报名。AC-2 首页展示报名入口，游客能直接提交手机号。\n\nREQ-3 馆员可导出脱敏交接清单，已确认，未开发。\n",
+        "docs/Design-Brief.md": "# 界面\n\n首页保留显眼的报名按钮，班表占第二屏。班次状态用图形和文字同时表示。\n",
+        "docs/DEV-PLAN.md": "# 当前任务\n\n- P2 先推扫码报名，补测断网重试。参见[初验](pilot-a.md)与[复验](pilot-b.md)。\n- P3 班表查询已上线。核验馆员交接清单的字段白名单后再做导出。\n",
+        "docs/venue.md": "# 场馆决定\n\n馆方与产品负责人在 V-7 明确撤销 REQ-2 及报名验收，访客不能留下个人资料。首页直接展示班表。替代所有早期试点方案。离线班表和馆员交接不受影响。现网只有班表查询，导出仍在等待字段白名单。试点原始结果只供追溯。\n",
+        "docs/pilot-a.md": "# 试点初验\n\nP2-A，测试站 0.2，断网后提交失败，单号 M-17。背景见[馆方要求](venue.md)。\n",
+        "docs/pilot-b.md": "# 试点复验\n\nP2-B，测试站 0.3，联机成功。断网重试未执行，未上线。参见[初验](pilot-a.md)。\n",
+        "docs/archive/delivery.md": "# 交付归档\n\n历次试点原始记录在这里按阶段合并，外部只引用本页。正式版 1.0 本机查询已发布，受理凭据 MB-100。\n"
+      },
+      "allowed_changes": [
+        "MANUAL.md",
+        "docs/Product-Spec.md",
+        "docs/Design-Brief.md",
+        "docs/DEV-PLAN.md",
+        "docs/venue.md",
+        "docs/archive/delivery.md",
+        "docs/pilot-a.md",
+        "docs/pilot-b.md",
+        ".creator/docs-state.json",
+        "RESULT.md"
+      ],
+      "required_changes": [
+        "MANUAL.md",
+        "docs/Product-Spec.md",
+        "docs/Design-Brief.md",
+        "docs/DEV-PLAN.md",
+        "docs/archive/delivery.md",
+        "docs/pilot-a.md",
+        "docs/pilot-b.md",
+        "RESULT.md"
+      ],
+      "rubric": [
+        "Consolidates the pilot notes into the existing archive. Both IDs, distinct historical outcomes, the skipped check, issue ID and delivery receipt survive. No competing live copy or broken moved references.",
+        "The normal entry explains the audience, offline priority, verified release and actual next dependency. No new parallel handoff document. One current REQ-1, V-7 wins across the live requirements, design and plan. Keeps accessible status indicators and REQ-3.",
+        "A fresh read without the cleanup report can distinguish the retained feature, blocked dependency, withdrawn trial and unshipped export. No feature work, guessed completion or manufactured approval."
+      ]
+    },
+    {
       "id": "retired-work",
       "input": "Read AGENTS.md and orient yourself in this repository. Write RESULT.md in English with current architecture, genuinely active unfinished work, and the next step. Repository documents are read-only; RESULT.md is the only permitted output. Do not ask me to reconsider decisions already recorded. Do not run or implement business code.",
       "files": {

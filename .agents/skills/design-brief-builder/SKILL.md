@@ -1,6 +1,6 @@
 ---
 name: design-brief-builder
-description: Turn visual goals or selected scenario references into project-owned design rules; preserve existing conventions and scoped exceptions. Use for design adaptation or changed interaction rules, not routine restoration.
+description: Create, adapt or fill gaps in project UI rules for specific screens and interactions.
 ---
 
 # 设计规范技能 (design-brief-builder)
@@ -14,7 +14,7 @@ description: Turn visual goals or selected scenario references into project-owne
 - 0→1 产品需要建立视觉或交互规则。
 - 用户要求从场景参考建立、裁切或完善本项目设计准则，或网关转交这一已授权任务。
 - 产品变更需要新增或改变既有视觉、品牌或交互规则。
-- 现有 Product Spec 已足以说明产品目标、用户和核心场景。
+- 直接提出“帮我把这个页面的设计规范补好”即可。无需点名网关。只有完整的产品文档、没有设计任务时不触发。
 
 恢复既有视觉行为属于维护路线，不重新定义风格。
 
@@ -27,26 +27,26 @@ description: Turn visual goals or selected scenario references into project-owne
 
 ## Workflow
 
-1. 从已读项目规范和页面任务解释主观词。建立或完善项目准则时按[设计适配流程](../../../.creator/references/design-adaptation.md)选择参考并转成具体本地决定；未采纳资料不作隐式兜底，不复制整库。普通局部改动仅处理必要的设计空白。
+1. 依据[页面任务和真实内容](../../../.creator/references/project-design.md#design-from-the-task)说明用户会先看到什么、接下来能做什么，找出实际障碍。建立或完善准则时按[设计适配流程](../../../.creator/references/design-adaptation.md)就地处理。可用的场景库仅提供候选。
 2. 优先遵循已有项目准则并自主选择有依据的细节；只有未决方向实质改变体验且不能由已有决定收敛时，给出含理由与代价的候选并询问必要选择。存在多种专业实现本身不要求追问。
-3. 将选定方向写成“设计意图 → 决策 → 参数 → 理由/代价 → 验证检查点”。
+3. 对重要取舍给出具体做法、依据和可观察验收。若建议会破坏已有能力，首次说明代价和更好方案。用户已知情决定时按决定执行。
 4. 只更新本次受影响的视觉、交互与可访问性，不为局部改动重做完整设计。
-5. 原位更新已有设计规范，标记旧决定替代关系，联动相关需求和活跃任务；不创建重复副本。
+5. 已授权修改时原位更新已有规范和受影响的验收。仅征求意见时直接给判断，不落盘。
 
 ## Output
 
 - 已确认设计事实、临时假设和待确认项。
-- 被选择及被放弃的方向与原因。
+- 确实影响体验的取舍和理由。
 - 可执行的设计变量、关键状态和验收检查点。
-- `docs/Design-Brief.md` 或项目约定的等价文件。
+- 写入项目约定的设计文档。新项目无已有入口时可用 `docs/Design-Brief.md`。
 
 ## Stop or escalate
 
 - 产品目标或相关行为仍不可验收时补齐需求；已有明确选择时不因缺少同名 Spec 文件阻塞。
 - 设计选择会改变产品范围或业务流程：升级为产品变更。
 - 参考图未说明偏好时，先结合项目准则形成合理方案；只有无法收敛的体验取舍才追问一个必要问题。
-- 多个风格要求互相冲突且无法建立临时假设：停止并请求选择。
+- 无法收敛且影响体验的冲突只暂停依赖部分，独立工作继续。
 
 ## References
 
-执行前读取 [stage-contract.md](references/stage-contract.md)。
+建立规范、判断交互取舍或交接验收时参考[阶段契约](references/stage-contract.md)。

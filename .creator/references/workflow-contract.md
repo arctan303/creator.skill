@@ -4,31 +4,34 @@
 
 ## 当前知识与决策
 
-- 现状入口回答能力、架构/模块、运行与验证入口、当前里程碑、限制和资料导航。现有 README/MANUAL/PROJECT-CONTEXT 能承担时复用，不要求统一改名。
-- 需求表达当前有效预期，现状表达实际核验结果；计划表达下一步，历史只解释当时选择与证据。待实现不写成已实现，本地通过不写成已上线。
-- 重大决定保留稳定 ID、适用范围、状态（待定/有效/已替代/已撤销）和依据；被替代时注明新决定 ID 或明确来源链接。普通小改不制造 ADR 文件。
-- 新决定确认后同次更新受影响需求、设计、活跃任务；旧条款在当前正文被修订/移出，历史只补替代元数据，不篡改当时任务或证据。
-- “暂不做”注明适用基线或重审条件；后续承接时撤销旧限制。证据冲突先分类，不能只按时间较新或代码现状决定正确行为。
+- 从登记入口或已有总览了解项目为谁解决什么问题、哪些取舍左右本次任务、各环境实际交付和当前工作。入口只概括有用的事实，按需链接有效需求、设计准则和计划。没有证据的优先级保持未知。了解项目默认只读。
+- 需求和验收说明有效预期，现状说明实际结果，计划承接仍需完成的工作，历史解释当时选择。保留已确认但未实现的需求。暂缓项给出适用范围或重审条件。代码、旧测试、最新日期和登记完成都不能单独决定需求有效性。
 
 ### Project knowledge and current state
 
-Use [project-knowledge](project-knowledge.md) for explicit project conventions, affected current-state updates and document retirement. Keep the current-state entry as a short verified snapshot: actual capabilities/architecture, active work, real limitations, consequential removals/replacements, baseline and topic links. Reuse an existing entry and register it in docs-state; do not create a competing overview. A stale snapshot needs reconciliation, not blind priority over evidence.
+Use [project-knowledge](project-knowledge.md) at a meaningful change, correction or handoff. Keep each rule in one existing owner. For a user correction, preserve the intended result, scope, stated rationale and exceptions with a concise source. Reuse decision IDs where available. Keep inferences as candidates, one-off permissions local and private transcripts out of project memory.
 
-Capture explicit design/release/collaboration decisions at the next safe task checkpoint, without waiting for a “remember” request or a repetition threshold. Reuse the relevant topic document. Store scope and a concise source; observations/inferences remain candidates, not user decisions. A one-off exception is not a permanent principle. Project-first scope is the default; cross-project commonalities may be proposed after comparison but must not silently become global rules. Keep secrets and private transcripts out of memory.
+Follow affected consumers in both directions. Update live requirements and acceptance clauses, design references, open tasks and any authorized implementation or tests that still assume the old behavior. Link to the owner instead of copying its rule. Leave unique history intact and outside ordinary startup. Separate **applicability** (active, superseded, withdrawn) from what was implemented, verified, reviewed or released. Close only the invalid parts of mixed tasks. Never count cancelled checks as passes.
 
-Task **applicability** (active / superseded / withdrawn) is independent of implementation and verification. When an approved change removes a capability, retire its affected requirements, active tasks and obsolete validation obligations in the same closure; retain historical test results unchanged and link the replacement/removal decision. Partial replacement closes only the affected portion. Remaining cleanup, migration or security obligations still need their own valid task. Do not mark cancelled tests passed.
+### Removing a capability
 
-On “understand the repository” or “list unfinished work”, start from current state and effective active tasks. Old unchecked boxes, archived failures or chronological successors are not enough to reopen work. Reopening needs a current requirement or new authorized decision; absence from code or placement in archive alone does not prove cancellation.
+First establish the authorized scope and what actually depends on it. A docs-only task retires obsolete instructions without changing the product. For an approved product removal, aim for the current experience and maintained baseline to look as if the feature had never existed.
+
+- **Only planned.** Remove the requirement and affected design, tasks and acceptance obligations. No runtime changes are needed for an idea that never shipped or existed in code.
+- **Development only, demonstrably disposable.** Remove its code, UI, routes, configuration, fixtures and dead tests together. When no applied or shared history must survive, simplify the initial schema and verify a fresh setup. Do not invent redirects, compatibility branches, fallbacks or corrective migrations. A test helper can be moved to a live path while retaining the behavior it checks.
+- **Actual consumers, retained data or supported upgrades.** Trace contract, deployment and recovery evidence. Preserve only the obligations that still apply. Test the affected upgrade, retention or integration path. A first release label alone says nothing about disposable data. Never rewrite applied migrations, reset data or erase history by implication.
+
+Verify absence from the normal path and operation of retained features. If evidence is missing, investigate it. Pause only the affected action for an unresolved consequence or authorization.
 
 ### Adaptive execution and experience boundary
 
-Choose only the skills and artifacts that resolve this task's uncertainty; no mandatory requirement → design → plan → implementation chain. Complete the whole authorized request, including integration and verification, before handing back. Prefer a short task where sufficient; preserve required Phase dependencies when they exist.
+When asked to evaluate an idea, test the premise against the desired outcome before accepting it as work. If the evidence reveals a material downside, explain it on the first recommendation and offer a concrete alternative when possible. When the proposal meets the goal, say why it works. Do not manufacture an objection. A proposed mechanism, a skeptical follow-up or a one-off preference does not amend a standing requirement. Follow an explicit informed decision within scope. Keep its rationale distinct from any unverified prediction.
 
-Investigate engineering questions and choose ordinary reversible implementation details. Ask only for a necessary unresolved experience/capability tradeoff, meaningful cost, privacy/scope choice or missing authorization. Already accepted behavior needs no second approval. Explain the consequence and continue independent work while awaiting the answer.
+Select the least process that proves the requested result. Solve engineering choices within established constraints. Ask only about an unresolved user outcome, meaningful cost, privacy or scope tradeoff, or missing permission. Explain the consequence and continue independent work. Respect previous decisions.
 
-Choose subagents by separability and value, not R0/R1/R2. Give them bounded deliverables, file ownership, context, evidence and stopping conditions. Avoid overlapping edits and duplicate work; integrate their result before claiming completion. Independent review remains a separate risk-based requirement. Respect a user's ban or an unavailable host.
+Before adding repeated checks, retries, compatibility or extra requests, identify the distinct failure or obligation each handles. Reuse a valid result only within its proven scope. Test the common path and the event that invalidates reuse. For example, count calls within one operation, then exercise a changed identity, revocation or conflicting write where relevant. Keep independent trust boundaries and protections intact.
 
-Replies follow the user's language; edits preserve the document's language. Names, identifiers and canonical rule paths remain stable. English and Chinese public guides describe the same behavior; do not maintain two independent instruction trees or duplicate project memory by language.
+Delegate by separability and value. Determine independent review by actual risk or an explicit review request. Follow the user's language and each document's existing language. Keep canonical instruction paths stable.
 
 ## 计划与承接
 
@@ -69,8 +72,8 @@ reviewer 收到有效契约、风险理由、相关变更基线、验证证据�
 
 ## 轻量维护队列
 
-- `docs/maintenance/batch.md` 只承载当前待复查批次，不作累计日志。R0/R1 的已验证维护由当前会话执行并入队；每项留稳定 ID、范围、简短结果、证据链接和待复查/问题待处理状态。已有项原位更新，不重复追加。
-- 新产品能力、R2 或未完成必要验证的任务不能靠入队代替需求/即时验证；小型产品变更用需求/短任务留痕。
+- 一次能闭环的 R0/R1 维护，做针对性验证并在回复说明。无需为此新建任务、回执或队列条目。改变后续判断的事实或原则直接更新原文，跨会话工作复用现有任务。
+- 只有用户或项目约定要求批量复查，或确有待复查事项时，才把已验证的轻量维护记入 `docs/maintenance/batch.md`。按 ID 原位更新范围、结果、证据链接和待处理事项。队列只保留当前批次。产品变更更新需求和必要任务。R2 和未完成的验证不得移交队列代办。
 - 不自动逐项审查。用户要求批量审查或已授权发布/合并准备时，记录本次覆盖的条目 ID、相关 diff 和证据基线，按全局审查规则执行。
 - 收到审查结果后，主会话在本次收尾中移出已通过且证据仍适用的条目；未解决、未覆盖、审查中断或有条件通过但条件未落实的项继续留队。有效授权例外可以按其范围关闭，但记录为例外，不写成通过。reviewer 负责给结论，主会话负责更新队列。
 - 移出前复用已有审查/发布记录保留批次 ID、覆盖条目、结论和证据链接；无适用记录时只建一份 `docs/maintenance/reviews/<batch-id>.md` 批次回执。唯一的任务或验证明细先完整迁存，不为每条小改建档、不重复复制已有证据。
@@ -91,7 +94,7 @@ reviewer 收到有效契约、风险理由、相关变更基线、验证证据�
 
 没有影响现状摘要的小改无需改入口。不要每轮写流水账；阶段完成、决定替代、归档和实质变化时整理。
 
-普通任务只维护受影响知识；里程碑关闭时对账相关计划与专题；发现具体冲突/重复或用户要求整理时才扩大盘点。文件旧、未引用或超过大小建议都不是删除理由。确定为可再生成的临时产物可在授权范围内清理；唯一历史先保留或归档。真实文档冲突需判断有效决定，不能仅凭链接检查通过宣布整理完成。
+普通任务只维护受影响知识。明确授权的旧项目整理可按[整理手册](docs-migration-1.5.md)重组全部相关资料，含未登记或登记完成的项目。普通修订不自动扩展成全仓迁移。旧、未引用或超出大小建议都不是删除依据。
 
 现状入口建议约 150 行或 8 KiB 内便于扫读，详细主题约 300 行或 20 KiB 时检查拆分必要性；任一超过只是整理提示，不自动失败。也检查重复内容、长表格和 token 负担。不能压成超长行规避，更不能删除证据凑预算。
 

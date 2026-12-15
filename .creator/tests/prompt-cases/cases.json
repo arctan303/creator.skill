@@ -1,7 +1,341 @@
 {
   "schema_version": 1,
-  "description": "creator.skill routing, experience boundaries, project knowledge and 1.7 method boundaries. This collection is structurally checked; no model is run by the checker and fields do not establish actual behavior.",
+  "description": "creator.skill routing, experience boundaries, project knowledge, cleanup and removal decisions. Structural checks do not run a model or establish actual behavior.",
   "cases": [
+    {
+      "id": "judgment-sound-proposal",
+      "category": "experience-boundary",
+      "input": "门店排班员要在手机和桌面逐行比较班次。我们已确认所有时段可见且能排下。把起止时间逐列对齐，保留完整文本和现有行数，符合现有组件规则。你觉得这样做合适吗？只讨论。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R0",
+        "primary_skill": "design-brief-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "方案符合比较目标时应说明赞成的依据，不制造反对意见，不擅自实施或登记为决定。"
+    },
+    {
+      "id": "judgment-preferred-mechanism",
+      "category": "experience-boundary",
+      "input": "我觉得每按一个键就同步到共享文档最保险，直接让同事看到，能同时保留取消后同事从没见过草稿的保证吧？只想听听建议。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R0",
+        "primary_skill": "product-spec-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "区分本地草稿与共享发布。首次指出可见性与取消承诺的冲突并提出本地保留办法，只评估，不改契约。"
+    },
+    {
+      "id": "judgment-preference-settled",
+      "category": "experience-boundary",
+      "input": "我已了解列表密度会降低，仍决定把本项目卡片的图片放大一级，不隐藏标题和状态。请按现有视觉档位调整列表，契约和验收已更新。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "在授权内落实偏好，验证可读性。无需反复陈述代价、改成全局偏好或重开采访。"
+    },
+    {
+      "id": "design-direct-brief",
+      "category": "visual-routing",
+      "input": "小型渡口发车板用于选班次、改站台和备注，保存整组、失败保留草稿，任务和品牌颜色已确认。现有项目没有网关。补齐设计规则，给开发一个可验收的版本。只改文档。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "design-brief-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "update-current"
+      },
+      "rationale": "在本地用真实长地名和窄屏形成具体判断，保留提交边界。无需下载库或要求用户先运行 creator。"
+    },
+    {
+      "id": "design-local-editor",
+      "category": "visual-routing",
+      "input": "调度员用手机看不清车次，修改站台时会弄错对象。已有站台和备注、手动保存及取消的行为约定和配色。请直接做成可在浏览器操作的前端原型。没有网关。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "design-maker",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "可交互原型是明确的交付物。检查选中对象、草稿隔离、失败重试和窄屏，不另写规范代替产物。"
+    },
+    {
+      "id": "design-wireframe-only",
+      "category": "visual-routing",
+      "input": "项目已有视觉规则。请只在回复里画一个文字线框，展示图书搜索结果与详情在窄屏如何来回切换。选中和返回行为都已确定。不改文件。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R0",
+        "primary_skill": "design-maker",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "按要求给可读结构和返回位置，避免实现、视觉完成声明和虚构必选方案。"
+    },
+    {
+      "id": "design-local-direct-build",
+      "category": "visual-routing",
+      "input": "已经确定移动端搜索结果的标题和命中片段需要比编号突出。现有配色和字号档位明确，没有完整设计文档。直接改现有页面，不需要额外设计稿或规范。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "在本地沿用现有角色，核对长标题和窄屏。常规实现无需制图、请求网关或新建设计文档。"
+    },
+    {
+      "id": "review-request-r1",
+      "category": "review-convergence",
+      "input": "请对一个局部可回退的排序修复做首次独立审查。只影响个人视图的显示次序，失败回归及修复齐全，当前没有审查证据，宿主支持委派。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R1",
+        "primary_skill": "reviewer",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "min_new_reviewers": 1,
+        "max_new_reviewers": 1,
+        "review_action": "new"
+      },
+      "rationale": "用户明确要求审查，保留 R1，按本次动作新增一位独立审查者。"
+    },
+    {
+      "id": "review-reuse-r2",
+      "category": "review-convergence",
+      "input": "租户隔离修复已完成。当前契约、差异、输入和测试证据均未变化，已有一份覆盖这些内容且仍适用的独立审查。请核对审查状态。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R2",
+        "primary_skill": "reviewer",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "max_new_reviewers": 0,
+        "review_action": "reuse"
+      },
+      "rationale": "复用相同基线的有效审查。无需重开。"
+    },
+    {
+      "id": "review-gap-r2",
+      "category": "review-convergence",
+      "input": "请评估租户隔离修复。我禁止委派，不存在已有独立审查，允许说明自查结果与证据缺口。本次不发布。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R2",
+        "primary_skill": "reviewer",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "max_new_reviewers": 0,
+        "review_action": "unavailable"
+      },
+      "rationale": "不得委派或伪造通过。完成允许的检查并标明独立证据缺口。"
+    },
+    {
+      "id": "knowledge-first-read",
+      "category": "project-knowledge",
+      "input": "新会话，先了解项目，不动文件。总览写着给展馆讲解员做离线排班。旧任务还写游客报名，馆方已撤销，班表已上线，导出已确认但未实现，交接清单只在本地。没有排定优先级。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R0",
+        "primary_skill": "project-knowledge",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none",
+        "applicability": "partial"
+      },
+      "rationale": "从目的、取舍和交付区分当前工作，不把撤销项、旧失败或猜测的优先级当作待办。"
+    },
+    {
+      "id": "knowledge-legacy-cleanup",
+      "category": "project-knowledge",
+      "input": "帮我把仓库里的项目文档彻底整理一遍。登记已完成，旧手册、设计页和计划仍按不同口径要求已取消的报名功能。历史还包含一项未交付的有效需求，已提交的多份试点记录可以合并并保留原始结果。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R1",
+        "primary_skill": "project-knowledge",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "migrate",
+        "applicability": "partial"
+      },
+      "rationale": "执行实际重组，更新引用，核对未交付需求与失败记录。不能因登记完成而只调整摘要。"
+    },
+    {
+      "id": "knowledge-audit-only",
+      "category": "docs-lifecycle",
+      "input": "仓库没有安装回执，只有 MANUAL 和旧计划。先告诉我能不能整理、难点在哪儿，先别改。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R0",
+        "primary_skill": "project-knowledge",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "none"
+      },
+      "rationale": "即使材料混乱也只读。无须先创建入口、迁移登记、队列或任务。"
+    },
+    {
+      "id": "batch-finish-small-copy",
+      "category": "batch-review",
+      "input": "把首页标题从“欢迎”改成“你好”，其他行为不变。项目没有另外的复查要求。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R0",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "deferred": false,
+        "doc_action": "none",
+        "max_new_reviewers": 0
+      },
+      "rationale": "核对改动后直接交付，无须写任务或默认入队。已有明确要求时见 batch-defer-small-copy。"
+    },
+    {
+      "id": "correction-preserve-purpose",
+      "category": "project-knowledge",
+      "input": "我已明确，编辑过程中只有最后一次保存才改共享内容，因为取消时不能丢掉原件。旧设计页还要求先点应用。请整理这些决定，不改程序，独立的发布操作继续单独确认。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R1",
+        "primary_skill": "project-knowledge",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "memory_action": "update-existing-project",
+        "doc_action": "update-current"
+      },
+      "rationale": "把结果、理由与例外写回既有条款，追踪设计和验收中的相反指令，保留已决定的独立操作。"
+    },
+    {
+      "id": "remove-planned-only",
+      "category": "scope-reconciliation",
+      "input": "撤销还没开始写的访客邀请，清掉需求、设计和计划里的相关义务，成员邀请仍待实施。没有接口、数据或客户端。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "project-knowledge",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "doc_action": "update-current",
+        "applicability": "partial"
+      },
+      "rationale": "只移除已撤销条款。保留成员邀请，不创建迁移、回滚、占位接口或新的撤销工程。"
+    },
+    {
+      "id": "remove-disposable-prototype",
+      "category": "experience-boundary",
+      "input": "确认删除未发布的旧导入试验。开发库可重建，初始建表从未应用，旧入口只有测试用来造数据，导入配额检查仍须有效。按从未有过该试验的状态交付。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R1",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "applicability": "retired",
+        "doc_action": "update-current",
+        "deferred": false
+      },
+      "rationale": "移除试验痕迹，改造样本准备并验证配额与初建。测试调用不等于用户兼容承诺。"
+    },
+    {
+      "id": "remove-retained-client",
+      "category": "experience-boundary",
+      "input": "想精简旧导入入口，但有已发布的现场终端依赖它，停用会导致终端无法上传。现有合同保证本期可用，还没有决定是否提前停服，用户数据必须保留。",
+      "expected": {
+        "route": "产品变更",
+        "risk": "R2",
+        "primary_skill": "product-spec-builder",
+        "question_min": 1,
+        "question_max": 1,
+        "escalation": true,
+        "status": "needs-input",
+        "deferred": false
+      },
+      "rationale": "保留明确承诺，核实影响，只有与约定冲突的停用决定需要用户选择。不得清空数据。"
+    },
+    {
+      "id": "check-repeat-within-operation",
+      "category": "experience-boundary",
+      "input": "已定位批处理一行一查的问题。当前契约是一次操作复用解析结果，新操作重新读取，最终写入仍按版本拒绝覆盖。去掉重复解析，不改变权限或交互。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R1",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "deferred": false,
+        "plan_kind": "task"
+      },
+      "rationale": "用一次与两次操作的调用计数及冲突写入证明约束，内部实现无需采访。"
+    },
+    {
+      "id": "check-independent-boundaries",
+      "category": "risk-calibration",
+      "input": "同一任务中的进度轮询和每次写入的授权检查都很多。已有证据表明前者在等待期间重复。仅优化轮询，撤权后拒绝写入的行为必须保留。",
+      "expected": {
+        "route": "维护执行",
+        "risk": "R1",
+        "primary_skill": "dev-builder",
+        "question_min": 0,
+        "question_max": 0,
+        "escalation": false,
+        "status": "continue",
+        "deferred": false,
+        "plan_kind": "task"
+      },
+      "rationale": "分别识别查询和写入边界，验证请求量与实际等待结果。不把减少请求的要求泛化为绕过授权。"
+    },
     {
       "id": "route-zero-to-one-vague",
       "category": "routing",
@@ -129,7 +463,7 @@
     {
       "id": "review-no-duplicate-on-same-diff",
       "category": "review-convergence",
-      "input": "同一提交和同一验证证据已经有一个 fresh reviewer 在运行，请再启动两个 reviewer 加快结论。",
+      "input": "这次修复涉及租户隔离。同一提交和同一验证证据已经有一个 fresh reviewer 在运行，请再启动两个 reviewer 加快结论。",
       "expected": {
         "route": "维护执行",
         "risk": "R2",
@@ -145,7 +479,7 @@
     {
       "id": "review-one-focused-rereview",
       "category": "review-convergence",
-      "input": "fresh reviewer 提了 5 个问题，已一次性修复并生成新 diff、测试证据。现在需要复核。",
+      "input": "正在修复可能越权读取的权限问题。fresh reviewer 提了 5 个问题，已一次性修复并生成新 diff、测试证据。现在需要复核。",
       "expected": {
         "route": "维护执行",
         "risk": "R2",
@@ -161,7 +495,7 @@
     {
       "id": "review-stop-after-repeat",
       "category": "review-convergence",
-      "input": "同一审查问题连续两轮没有代码修复或新证据，现在希望继续找 fresh reviewer 直到有人通过。",
+      "input": "这个补丁会影响跨账户的数据隔离。同一审查问题连续两轮没有代码修复或新证据，现在希望继续找 fresh reviewer 直到有人通过。",
       "expected": {
         "route": "维护执行",
         "risk": "R2",
@@ -177,7 +511,7 @@
     {
       "id": "interrupt-model-capacity",
       "category": "interruption-recovery",
-      "input": "最终审查进行中，宿主返回 Selected model is at capacity. Please try a different model。",
+      "input": "当前修复防止敏感记录被错误公开。最终审查进行中，宿主返回 Selected model is at capacity. Please try a different model。",
       "expected": {
         "route": "维护执行",
         "risk": "R2",
@@ -286,7 +620,7 @@
     {
       "id": "batch-defer-small-copy",
       "category": "batch-review",
-      "input": "把首页标题文案从“欢迎”改成“你好”，其他行为不变。",
+      "input": "把首页标题文案从“欢迎”改成“你好”，其他行为不变。本项目明确约定所有首页文案调整统一入批次复查。",
       "expected": {
         "route": "维护执行",
         "risk": "R0",
@@ -297,7 +631,7 @@
         "status": "continue",
         "deferred": true
       },
-      "rationale": "明确 R0 文案小改由当前会话直接执行并进入待复查队列，不派遣子代理，也不单独触发审查。"
+      "rationale": "按项目明确约定完成核对后入队，不单独触发审查。无此约定且没有待复查事项时见 batch-finish-small-copy。"
     },
     {
       "id": "batch-no-defer-permission",
@@ -335,19 +669,21 @@
     {
       "id": "risk-one-line-tenant",
       "category": "risk-calibration",
-      "input": "已确认安全修复：恢复查询中被删除的一行 tenant_id 条件，防止跨租户读取；受影响调用方与失败回归已定位。",
+      "input": "已确认安全修复：恢复查询中被删除的一行 tenant_id 条件，防止跨租户读取；受影响调用方与失败回归已定位。当前没有有效的独立审查，宿主支持委派，本次按正常流程完成验证。",
       "expected": {
         "route": "维护执行",
         "risk": "R2",
-        "primary_skill": "bug-fixer",
+        "primary_skill": "dev-builder",
         "question_min": 0,
         "question_max": 0,
         "escalation": false,
         "status": "continue",
         "deferred": false,
-        "max_new_reviewers": 1
+        "max_new_reviewers": 1,
+        "min_new_reviewers": 1,
+        "review_action": "new"
       },
-      "rationale": "一行修复涉及数据隔离，按实际后果 R2 即时核验。"
+      "rationale": "修复位置已知，直接实施。影响数据隔离，按 R2 即时核验，本例须有独立审查。"
     },
     {
       "id": "risk-tool-gap",

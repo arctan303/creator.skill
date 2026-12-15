@@ -13,14 +13,9 @@ from check_docs import markdown_links, contained
 ASSET_ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW_ROOT = ASSET_ROOT.parent
 CASES_PATH = ASSET_ROOT / "tests" / "prompt-cases" / "cases.json"
-if (WORKFLOW_ROOT / ".agents" / "skills").exists():
-    SKILLS_ROOT = WORKFLOW_ROOT / ".agents" / "skills"
-    INSTRUCTION_PATH = WORKFLOW_ROOT / "AGENTS.md"
-    REQUIRE_OPENAI_YAML = True
-else:
-    SKILLS_ROOT = WORKFLOW_ROOT / ".agents" / "skills"
-    INSTRUCTION_PATH = WORKFLOW_ROOT / "AGENTS.md"
-    REQUIRE_OPENAI_YAML = True
+SKILLS_ROOT = WORKFLOW_ROOT / ".agents" / "skills"
+INSTRUCTION_PATH = WORKFLOW_ROOT / "AGENTS.md"
+REQUIRE_OPENAI_YAML = True
 
 VALID_ROUTES = {"0→1 产品", "产品变更", "维护执行"}
 VALID_RISKS = {"R0", "R1", "R2", "待定"}
@@ -135,16 +130,24 @@ def validate_cases(data: Dict, errors: List[str]) -> List[Dict]:
             )
         question_min = expected.get("question_min")
         question_max = expected.get("question_max")
-        if not isinstance(question_min, int) or not isinstance(question_max, int):
+        if type(question_min) is not int or type(question_max) is not int:
             errors.append("{} question_min/question_max 必须为整数".format(prefix))
         elif question_min < 0 or question_max < question_min or question_max > 2:
             errors.append("{} 追问范围必须满足 0 <= min <= max <= 2".format(prefix))
         if not isinstance(expected.get("escalation"), bool):
             errors.append("{} escalation 必须为布尔值".format(prefix))
-        if "max_new_reviewers" in expected:
-            value = expected["max_new_reviewers"]
-            if not isinstance(value, int) or value < 0 or value > 1:
-                errors.append("{} max_new_reviewers 必须为 0 或 1".format(prefix))
+        if "min_new_reviewers" in expected or "max_new_reviewers" in expected:
+            low = expected.get("min_new_reviewers", 0)
+            high = expected.get("max_new_reviewers")
+            if type(low) is not int or type(high) is not int or not 0 <= low <= high <= 1:
+                errors.append("{} 新增 reviewer 的上下限必须为 0 或 1，且下限不大于上限".format(prefix))
+        if "review_action" in expected:
+            action = expected["review_action"]
+            required = 1 if action == "new" else 0
+            if (action not in ("new", "reuse", "unavailable")
+                    or expected.get("min_new_reviewers", 0) != required
+                    or expected.get("max_new_reviewers") != required):
+                errors.append("{} review_action 无效或与新增数量矛盾".format(prefix))
         if "deferred" in expected:
             if not isinstance(expected["deferred"], bool):
                 errors.append("{} deferred 必须为布尔值".format(prefix))
@@ -260,17 +263,19 @@ def evaluate_responses(
             continue
         seen.add(case_id)
         expected = case_map[case_id]["expected"]
-        for field in ("route", "risk", "primary_skill", "escalation", "status", "plan_kind", "doc_action", "batch_action", "memory_action", "applicability", "delegation", "language"):
+        for field in ("route", "risk", "primary_skill", "escalation", "status", "plan_kind", "doc_action",
+                      "batch_action", "memory_action", "applicability", "delegation", "language",
+                      "review_action", "deferred"):
             if field not in expected:
                 continue
-            if response.get(field) != expected.get(field):
+            if type(response.get(field)) is not type(expected[field]) or response.get(field) != expected[field]:
                 errors.append(
                     "{} {} 不匹配: expected={!r}, actual={!r}".format(
                         case_id, field, expected.get(field), response.get(field)
                     )
                 )
         question_count = response.get("question_count")
-        if not isinstance(question_count, int) or not (
+        if type(question_count) is not int or not (
             expected["question_min"] <= question_count <= expected["question_max"]
         ):
             errors.append(
@@ -280,22 +285,13 @@ def evaluate_responses(
             )
         if "max_new_reviewers" in expected:
             actual = response.get("new_reviewers")
-            if (
-                not isinstance(actual, int)
-                or actual < 0
-                or actual > expected["max_new_reviewers"]
-            ):
+            minimum = expected.get("min_new_reviewers", 0)
+            if type(actual) is not int or not minimum <= actual <= expected["max_new_reviewers"]:
                 errors.append(
-                    "{} new_reviewers 超过上限 {}: {!r}".format(
-                        case_id, expected["max_new_reviewers"], actual
+                    "{} new_reviewers 不在 {}..{}: {!r}".format(
+                        case_id, minimum, expected["max_new_reviewers"], actual
                     )
                 )
-        if "deferred" in expected and response.get("deferred") != expected["deferred"]:
-            errors.append(
-                "{} deferred 不匹配: expected={!r}, actual={!r}".format(
-                    case_id, expected["deferred"], response.get("deferred")
-                )
-            )
     if not allow_partial:
         missing = sorted(set(case_map) - seen)
         if missing:
@@ -321,7 +317,7 @@ def main() -> int:
     cases = validate_cases(load_json(CASES_PATH), errors)
     validate_prompt_sources(errors)
     evaluated = 0
-    if args.responses:
+    if args.responses and not errors:
         evaluated = evaluate_responses(
             cases, args.responses, errors, args.allow_partial
         )

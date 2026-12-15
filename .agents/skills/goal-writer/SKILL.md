@@ -1,6 +1,6 @@
 ---
 name: goal-writer
-description: Write a bounded, recoverable Goal with measurable acceptance only when the user explicitly requests a persistent or long-running goal. Never create unlimited retry loops.
+description: Write a bounded, recoverable Goal only for an explicit persistent Goal request.
 ---
 
 # Goal 编写技能 (goal-writer)

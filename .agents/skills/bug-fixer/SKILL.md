@@ -1,6 +1,6 @@
 ---
 name: bug-fixer
-description: Diagnose reproducible failures and restore established behavior. Investigate missing facts; unresolved changes to user experience belong to product requirements.
+description: Diagnose failures with an unknown cause and restore established behavior.
 ---
 
 # 缺陷修复技能 (bug-fixer)
@@ -13,7 +13,7 @@ description: Diagnose reproducible failures and restore established behavior. In
 
 - 报错、失败测试、审查意见或稳定复现步骤表明既有行为失效。
 - 正确行为能由 Product Spec、公开接口、历史行为、测试或用户确认确定。
-- 仅改变内部实现且不新增能力、不改变外部契约。
+- 已有明确改法且无需诊断时直接实施。没有故障的内部优化交给 dev-builder。
 
 证据矛盾时先按 `AGENTS.md` 核对有效性与替代关系，区分未完成工作、回归、已批准变更和过时测试/文档。仅正确行为仍未决，或修复必须改变公开契约时，转交 `product-spec-builder`。
 

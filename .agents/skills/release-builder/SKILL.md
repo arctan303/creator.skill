@@ -1,6 +1,6 @@
 ---
 name: release-builder
-description: Prepare builds, packages, smoke tests and release evidence for the actual project ecosystem. External publishing requires explicit authorization; a local build is not a release.
+description: Build, package or verify a release candidate. Publishing needs explicit authorization.
 ---
 
 # 发布技能 (release-builder)
@@ -13,7 +13,7 @@ description: Prepare builds, packages, smoke tests and release evidence for the 
 
 - 开发完成，需要构建、打包、产物冒烟或发布准备报告。
 - 用户要求部署或上线前检查。
-- 仓库已有可识别的构建生态、版本来源或交付目标。
+- 仅在开发中运行构建检查，或仓库存在构建配置，都不单独触发发布准备。
 
 ## Required context
 

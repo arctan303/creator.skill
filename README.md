@@ -16,9 +16,9 @@ For example:
 
 The expected outcome is an updated current plan and design guidance. The removed feature's historical tests do not become today's work again. See the [illustrative walkthrough](docs/examples/project-continuity.md).
 
-## Install 1.7.0
+## Install 1.8.0
 
-Download `creator-workflow.zip` and `creator-gateway.zip` from [release 1.7.0](https://github.com/arctan303/creator.skill/releases/tag/v1.7.0). Extract the gateway ZIP into a `creator-gateway` directory next to the workflow ZIP. The gateway directory should directly contain `SKILL.md` and `scripts/`.
+Download `creator-workflow.zip` and `creator-gateway.zip` from [release 1.8.0](https://github.com/arctan303/creator.skill/releases/tag/v1.8.0). Extract the gateway ZIP into a `creator-gateway` directory next to the workflow ZIP. The gateway directory should directly contain `SKILL.md` and `scripts/`.
 
 From that download directory, with Python 3.10+ available:
 
@@ -32,19 +32,19 @@ Read the proposed changes, then apply the same operation:
 python creator-gateway/scripts/install_workflow.py --root "C:/path/to/your-project" --package "creator-workflow.zip" --apply
 ```
 
-The project directory must already exist. The installer previews by default and stops on unresolved customization conflicts. To upgrade from 1.6.0, download both new ZIPs and use the **1.7.0 gateway installer**: the old installer can mistake Windows Git line-ending conversion for customization. A valid installation receipt supplies ownership without an old baseline ZIP; a 1.5 upgrade still needs its matching old official ZIP. See the [quickstart](docs/quickstart.md) for upgrades, Claude compatibility, and the optional personal gateway skill.
+The project directory must exist. Preview changes before applying. The installer stops on local customization conflicts. For 1.6.0 or 1.7.0 with a valid receipt, use both new ZIPs and the **1.8.0 gateway installer**. A 1.5 upgrade also needs its matching old official ZIP. See the [quickstart](docs/quickstart.md) for details, Claude compatibility and the optional personal gateway.
 
-Start a new agent session in the project and try:
+Start a new session in the project. An ordinary conversation opens with `Creovator · 1.8.0`. Try this request.
 
 > Read this project's current context and conventions. Add a CSV export to the existing results page using its current permissions. Make the normal implementation choices, ask me only about unresolved user experience or authorization boundaries, and show how you verified the result.
 
-For an existing project, you can also request documentation alignment:
+For substantial cleanup of an existing project, give `project-knowledge` a concrete goal.
 
-> Align the existing project documents with this workflow. Reuse the current entry document, preserve history, and distinguish current requirements from retired work.
+> Reorganize our project documents. Merge duplicates, preserve unique evidence and fix references. Make the project purpose, current decisions, delivered work and next step clear from the existing entry.
 
 ## Design adaptation
 
-The 1.7.0 gateway includes a [scenario reference library](design-library/README.md) and an adaptation task: create project-specific design rules or fill gaps in existing ones while preserving local choices. Everyday UI work reads only the adopted project rules and their relevant local references. The library ships with the gateway, not the project workflow.
+Ask directly for a page improvement, design rules or an interactive prototype. The workflow uses [local design guidance](.creator/references/project-design.md) and respects project decisions. For deeper adaptation the gateway includes an optional [scenario library](design-library/README.md).
 
 See the [usage guide](docs/design-adaptation.md) for new and existing projects. Installation and design adaptation are separate operations; upgrading the workflow does not rewrite project design documents.
 
@@ -61,7 +61,7 @@ Public setup and examples are available in English and Chinese. The agent follow
 | Understand task sizing, risk, and evidence | [Shared workflow contract](.creator/references/workflow-contract.md) |
 | Adapt an existing document structure | [Documentation migration guide](.creator/references/docs-migration-1.5.md) |
 | Check actual implementation and validation status | [Project status](docs/README.md) |
-| Contribute or inspect the current work | [Development plan](docs/DEV-PLAN.md) · [1.6 evidence](docs/workflow-1.6.md) |
+| Contribute or inspect the current work | [Development plan](docs/DEV-PLAN.md) · [1.8 decisions and checks](docs/workflow-1.8.md) |
 
 ## Scope and evidence
 

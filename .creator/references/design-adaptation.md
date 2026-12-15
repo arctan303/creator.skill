@@ -6,13 +6,13 @@ Use for an authorized request to establish, adapt or enrich project design rules
 
 Establish the target project, requested pages/tasks, writable scope and intended output. Read existing current state, design entry and conditional references, effective decisions, local exceptions, relevant components/tokens and working-tree changes. Preserve the project's language and equivalent filenames. Do not infer a redesign from a request to organize rules.
 
-The gateway selects this route and locates its bundled `design-library/README.md` (in the source checkout, the sibling top-level design-library). Read the index and selected modules only. Design-brief-builder owns design decisions; project-knowledge reconciles their authoritative documents. If those skills are installed and consistent with this contract, use them. Otherwise the gateway performs this same procedure; absence of an installed workflow does not authorize installing it or prevent an authorized document-only adaptation.
+Start in the project with design-brief-builder for design decisions and project-knowledge for reconciliation. An ordinary request to create or improve local rules is enough. Apply [local design judgment](project-design.md#design-from-the-task) to the actual surfaces. The user need not invoke a gateway, download a package, or know a skill name. A standalone gateway can perform this same procedure without installing a workflow.
 
-The library is optional authoring evidence. Use the user-selected trusted source/package, record the revision actually read, and inspect suitability. Do not install third-party skills or fetch changing “latest” rules on every UI task. If the library is unavailable, disclose the evidence gap, use available project evidence for independent work and do not pretend a library-assisted adaptation occurred.
+For deeper reference work during adaptation, use a trusted library the user selected or the available creator gateway’s bundled `design-library/README.md` (in the source checkout, the top-level design-library). Read the index and only relevant modules. Do not fetch new rules, install a skill or search unrelated projects. If a requested source is unavailable, disclose the gap, complete independent work and distinguish local decisions from library-backed ones. If no library is needed, proceed locally without a dependency or invented citation.
 
 ## Select and adapt
 
-1. Map actual surfaces and user tasks. One repository may contain operational settings, an editor, a public site and documentation. Select the smallest relevant modules plus foundations as needed; do not select by industry label or load every module.
+1. Map actual surfaces and user tasks. A repository may contain settings, an editor, a public site and documentation. When using library material, select the smallest relevant modules plus foundations as needed.
 2. For each affected topic classify the current rule: keep, fill a demonstrated gap, merge duplication, or resolve a conflict. Mature adequate rules can produce a justified no-change result. Do not equate “not in the library” with wrong.
 3. Turn suitable suggestions into project-specific decisions: scope, intended user behavior, existing component/token mapping, important exceptions, and observable checks. Use concrete available names; unknown implementation details stay identified, not fabricated. Do not copy whole modules, examples, all alternative branches or unresolved placeholder checklists into the active rules.
 4. Preserve effective conventions even when a library example differs. User decisions take precedence; observed code is evidence, not automatic approval. Ask only for a necessary unresolved experience, cost, privacy or authority choice. Cosmetic and technical details with adequate context are autonomous. Continue unaffected portions while a consequential choice remains open.
@@ -32,7 +32,7 @@ Show a concise change summary: preserved choices, actual additions, resolved rep
 
 ## Adoption and later updates
 
-In the existing document, a brief source note is sufficient: selected module names and revision, applicable scope, meaningful local overrides, and date/reason where it helps future reconciliation. A source citation is provenance, not a dependency requiring developers to load the original module. Active project rules must contain the adopted decisions or link to other active local owners.
+When adopting from a library, leave a brief source note in the existing owner with the selected modules, revision actually read, scope and meaningful local overrides. The active rules must be usable locally without the library. For a local decision, preserve its actual basis instead.
 
 Library upgrades provide new candidates only. On a later authorized adaptation, compare the last adopted basis (if available), current local rules and relevant new suggestions. Preserve local amendments; an unknown original basis is not permission to replace. Do not maintain a second generated master file beside an established project owner or build a mandatory per-rule ledger.
 

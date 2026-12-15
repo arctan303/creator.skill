@@ -1,6 +1,6 @@
 # Project knowledge and documentation checks
 
-The `project-knowledge` skill owns scoped capture and reconciliation of project conventions, current documentation and task retirement. It preserves existing file responsibilities rather than creating a universal memory ledger. Product/design skills make or clarify new choices; `self-evolver` handles reproducible defects in the workflow itself.
+The `project-knowledge` skill handles orientation, everyday updates and authorized reorganization of legacy documentation. Reuse existing owners where they work. Product/design skills make or clarify new choices; `self-evolver` handles reproducible defects in the workflow itself.
 
 ## Lightweight navigation
 
@@ -21,6 +21,15 @@ Reuse a verified README, MANUAL, PROJECT-CONTEXT or equivalent current-state ent
 This is an entrypoint fragment, not a complete migration record. Only register real files with those responsibilities; names are not mandatory. Entrypoint keys other than `context` are descriptive, so existing `product` or `overview` keys remain valid. Keep the registry limited to navigation, migration mappings, pending work and concise evidence references. Do not copy ongoing execution logs or every project's rules into it.
 
 `verified_at` records when the declared migration/registration scope was checked. It is not the verification date of every capability, deployment or task. Those retain their own code/environment baselines in the appropriate records. Installation version, docs schema, migration scope and deployment state remain separate.
+
+## Cleanup inventory
+
+For authorized broad cleanup, run `python .creator/scripts/check_docs.py --root . --cleanup` when its reading scope is appropriate. It adds common root Markdown entry files to the ordinary inventory. Inspect the existing `documents` list and two extra fields.
+
+- `cleanup.backlinks` groups resolved Markdown destinations by project-relative path. Each reference identifies its source, line and whether it has a fragment. Check the destination's actual section after moving or merging files.
+- `cleanup.duplicate_lines` groups locations of matching long lines outside fenced examples. Check their meaning and owner before consolidating. Different wording, wrapped paragraphs and conflicting rules still need reading.
+
+These are pointers for the [cleanup procedure](docs-migration-1.5.md). No file is rewritten. The checker does not discover arbitrary custom roots or every Markdown dialect. Supplement with scoped searches. Standard link diagnostics may include full URLs and paths, so keep raw reports local.
 
 ## Safe link declarations
 

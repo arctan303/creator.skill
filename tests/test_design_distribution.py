@@ -19,7 +19,8 @@ class DesignDistributionTests(unittest.TestCase):
         self.base = Path(temporary.name)
         self.source = self.base / "source"
         fixtures = {
-            "AGENTS.md": b"[project rules](.creator/references/project-design.md)\n",
+            "AGENTS.md": ("> Workflow version / 工作流版本: 9.8-dev\n\n"
+                          "[project rules](.creator/references/project-design.md)\n").encode("utf-8"),
             "EVOLUTION.md": b"# Evolution\n",
             ".creator/references/project-design.md": b"[adaptation](design-adaptation.md)\n",
             ".creator/references/design-adaptation.md": b"Read the project's own design rules.\n",
@@ -72,6 +73,28 @@ class DesignDistributionTests(unittest.TestCase):
         self.assertFalse(any("design-library" in name.split("/") for name in package["entries"]))
         self.assertIn(".creator/references/project-design.md", workflow)
         self.assertIn(".creator/references/design-adaptation.md", workflow)
+
+    def test_installed_policy_has_one_package_version_and_preserves_body(self):
+        package, _ = self.build_archives()
+        project = self.base / "version-test"
+        project.mkdir()
+        self.write(project / "VERSION", b"3.2.1\n")
+        installer.apply_plan(project, installer.make_plan(project, package))
+        actual = (project / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertEqual(actual, "> Workflow version / 工作流版本: 1.6.0\n\n"
+                         "[project rules](.creator/references/project-design.md)\n")
+        self.assertEqual((project / ".version").read_text().strip(), "1.6.0")
+        self.assertEqual((project / "VERSION").read_text().strip(), "3.2.1")
+        self.assertIn("9.8-dev", (self.source / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_reject_ambiguous_policy_version(self):
+        source = self.source / "AGENTS.md"
+        original = source.read_text(encoding="utf-8")
+        for policy in ("# Identity\n", original + original):
+            with self.subTest(policy=policy):
+                source.write_text(policy, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "version header"):
+                    build_release.build_workflow(self.base / str(len(policy)), ["demo"], "1.6.0")
 
     def test_gateway_build_refuses_missing_library_entry(self):
         (self.source / "design-library/README.md").unlink()

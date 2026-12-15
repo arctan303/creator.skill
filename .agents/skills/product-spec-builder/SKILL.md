@@ -1,6 +1,6 @@
 ---
 name: product-spec-builder
-description: Turn an idea or product change into testable requirements. Use when intended user behavior or scope is unresolved; skip repeated interviews for already confirmed changes.
+description: Evaluate product proposals and turn unresolved scope or behavior into testable requirements.
 ---
 
 # 需求构建技能 (product-spec-builder)
@@ -11,6 +11,7 @@ description: Turn an idea or product change into testable requirements. Use when
 
 ## Trigger
 
+- 用户想评估产品方案是否值得采用。只讨论时给判断，无需立项。
 - 0→1：产品目标、用户、核心场景或首版范围尚未形成。
 - 产品变更：新增或改变外部行为，但变更目的、范围、兼容性或验收记录仍缺失/不充分。
 - “Bug 修复”实际需要重新定义正确行为。
@@ -26,27 +27,29 @@ description: Turn an idea or product change into testable requirements. Use when
 
 ## Workflow
 
-1. 先判断 0→1、产品变更或维护执行，不按用户使用的“优化/修复”字眼机械分类。
+1. 区分要解决的问题、建议做法、可核实的判断和已定取舍。只问“你怎么看”时先评估关键收益、反证和代价，不修改需求或开启实施。
 2. 抽取已知目的、目标用户、核心场景、外部行为、范围和非目标。
 3. 只追问必要且未决的体验边界：用户能力、交互/默认行为、兼容性、显著成本、隐私/知识作用范围或缺失授权。已有决定不重问；工程实现与可自行核查的事实直接处理，每轮最多 2 个问题。
-4. 信息足够时停止追问，把未知项写成临时假设或明确阻塞。
-5. 0→1 生成 Product Spec；产品变更原位修订条款，标明待实现和旧决定替代关系。历史明细按需移出当前正文，不只追加相反声明。
+4. 对已授权且信息充分的任务直接推进，不把未经证实的推测写成事实。
+5. 0→1 生成 Product Spec。产品变更原位更新预期与验收，标明未实施项。撤销时核实哪些内容只在计划里、哪些有真实依赖，清除当前文档中失效的义务。
 6. 明确且可复用的项目准则交给 project-knowledge 原位沉淀；一次性例外与助手推断不能自动变成长期用户偏好。未决问题只暂停其依赖部分。
 
 ## Output
 
-- 路线与依据。
+征求意见时给出结论和理由。有实质代价时说明替代方案。只有已授权写需求时才交付下列内容。
+
+- 适用范围与依据。
 - 已确认事实、临时假设和待确认问题。
 - 编号需求 `REQ-*` 与可观察验收标准 `AC-*`。
-- `docs/Product-Spec.md` 或项目约定文件；产品变更包含变更 ID、兼容性、迁移、回滚和非目标。
+- `docs/Product-Spec.md` 或项目约定文件。复用既有标识，按实际影响说明范围、兼容、迁移和发布。
 
 ## Stop or escalate
 
-- 无法判断是恢复行为还是重新定义行为：最多追问 2 个关键问题。
-- 目标用户、核心场景或成功条件缺失且会改变方案：停止等待确认。
+- 先核对既有决定、实际使用者和数据状态。仍无法判断是恢复旧行为还是改变体验时，最多追问 2 个关键问题。
+- 目标用户、核心场景或成功条件缺失且会改变方案时，仅暂停依赖该决定的部分。
 - 依赖未确认的外部接口或业务规则：记录阻塞，不编造答案。
 - 产品契约已充分且请求只是维护：转交 `bug-fixer` 或 `dev-builder`。
 
 ## References
 
-执行前读取 [stage-contract.md](references/stage-contract.md)。
+写需求、评估方案或判断验收范围时参考[阶段契约](references/stage-contract.md)。

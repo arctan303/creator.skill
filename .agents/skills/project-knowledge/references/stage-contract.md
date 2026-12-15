@@ -15,7 +15,7 @@ Use the repository's existing language and naming. Do not add translated copies 
 | Candidate inference | A possible convention inferred from an isolated choice, repetition or outcome | A short candidate note in the relevant existing task if useful. Label uncertainty; do not expand scope or present it as the user's decision. |
 | Task authorization or restriction | Permission to push this candidate, a browser restriction, a temporary no-build instruction | The relevant task/checkpoint, with object and scope. Never a standing release permission or global preference. |
 
-An explicit statement can be captured after one occurrence. A repeated inference is still an inference. A local correction such as “use the themed selector for this mailbox picker” does not mean “ban native controls everywhere.” A factual `pnpm-lock.yaml` does not mean the user wants pnpm in every repository.
+An explicit decision can be captured after one occurrence. “Would auto-save reduce mistakes?” is a question. It neither authorizes a change nor replaces the existing save contract. “Use auto-save for this draft editor” sets a scoped direction. A prediction about reduced errors remains unverified. A repeated inference is still an inference. A local correction such as “use the themed selector for this mailbox picker” does not mean “ban native controls everywhere.” A factual `pnpm-lock.yaml` does not mean the user wants pnpm in every repository.
 
 For meaningful decisions record enough to recover the rule: what applies, where it applies, source, status, and replacement/exception relationships when relevant. Reuse a stable existing decision/task ID; do not require a new ADR or full form for a small convention. Avoid copying chat transcripts or sensitive values.
 
@@ -23,12 +23,12 @@ For meaningful decisions record enough to recover the rule: what applies, where 
 
 Design adaptation uses the [shared procedure](../../../../.creator/references/design-adaptation.md). Keep the project's existing design owner, language and conditional references. An adopted rule should be usable locally without loading its upstream source; provenance is not a live policy import. Preserve local amendments on subsequent library updates, and allow a justified no-change result.
 
-- **Current state**: verified capabilities, architecture, entry commands, current milestone, limitations and navigation. Do not fill it with every execution event.
+- **Current state**. Open with the audience, purpose and decisions that shape work. Distinguish what is in users’ hands from local changes, verification gaps and live work. Link to module owners and entry commands. A repository map alone cannot explain product direction.
 - **Effective expectations**: accepted product requirements, design principles and release conventions, including requirements not yet implemented.
 - **Active work**: still-applicable tasks, dependencies, verification gaps and recovery conditions. A missing file or absent implementation alone does not cancel a requirement.
 - **Historical evidence**: prior decisions, implementation, failed/skipped checks, reviews and releases. It explains what happened, not what must be done next.
 
-Prefer current entrypoints plus relevant active work on startup. Open history only to trace an actual question or replacement; do not load all Phase files and convert every “untested” occurrence into a current obligation.
+On startup follow the current entry to the task's owner. In multi-project workspaces check the relevant module and environment. Report what actually needs a decision or next action. Keep completed milestones, release logs and obsolete checklists out of the reading path.
 
 ## Applicability is separate from execution
 
@@ -43,17 +43,17 @@ Keep the original implementation, validation, review and release outcomes alongs
 
 When a current rule changes:
 
-1. Read the new decision and the affected current clauses; identify their consumers and live tasks.
-2. Revise current text and relevant references in place. Mark old decisions with the successor or explicit withdrawal; avoid two competing current copies.
-3. Trace dependent obligations. Close only those invalidated by the change; keep partial survivors, unresolved current risks and retained capabilities.
+1. Establish the user's actual decision, scope, reason and exceptions. Search by behavior as well as old names or IDs. Check related acceptance criteria, project design, implementation, tests, module indexes and pending work where relevant.
+2. State the current outcome once in its owner and replace competing instructions with a link or remove them. When a rejected approach could return during optimization, keep the reason and an observable acceptance check, not a running list of old proposals.
+3. Follow incoming references as well as outgoing links. Retire invalid obligations, preserve partial survivors and identify any implementation or test mismatch. Repair only authorized files. A real gap outside scope remains visible.
 4. Preserve historical evidence and link it from the replacement/task when useful. A “retired” label is not a missing test result or a review exception.
 5. Check the affected entry and active plan no longer revive obsolete work. Do not re-run obsolete feature tests merely to make the historic Phase look complete.
 
 ## Scoped upkeep and cleanup
 
-Ordinary authorized work includes its necessary documentation update. Broad migration or cleanup needs an appropriate requested scope; read-only orientation is not permission to reorganize the repository. Gateway installation delegates knowledge work here and does not prove docs migration complete.
+Ordinary work updates only affected knowledge. An explicit repository documentation cleanup includes legacy documents, module indexes, active plans and historical material in scope. Use the [cleanup guide](../../../../.creator/references/docs-migration-1.5.md) for actual restructuring. Installation, inspection and suggestions alone leave project documents untouched.
 
-At a meaningful change or milestone, update the affected entry, current rules and active plan. If no current summary changes, leave the entry untouched. Consolidate repeated content into its established authoritative home and repair links. Use the existing archive for unique history; do not create a new file for each turn or mechanically archive all old-looking tasks.
+A cleanup can change the layout even when every link works. For example, replace competing plans with one set of active outcomes, extract valid work from a mixed old phase, combine its closed evidence with related history, then repair inbound links. Keep stable IDs and failure records. If the existing structure already works, identify the checks and leave it alone.
 
 Before moving or removing material, establish its responsibility, source, replacement and recoverability. Keep unknown or concurrently edited documents. Unreferenced does not mean obsolete. Do not delete unique decisions, evidence or unresolved expectations to reach a size target. Follow the shared batch-queue closure rules and preserve items not covered by the actual review/retirement scope.
 
@@ -61,13 +61,17 @@ Before moving or removing material, establish its responsibility, source, replac
 
 Structural checks verify paths, declarations and links; semantic self-review verifies ownership, applicability and replacement relationships. Neither is a fresh model-behavior evaluation. Report these evidence types separately. A `complete` registration is not proof of deployment, user acceptance or every historical test.
 
-Check that a fresh reader can identify current facts, desired-but-unimplemented behavior, live work and the source of retired work without reading all history. State any evidence gap without turning it into a blocker for unrelated work. Report new conventions briefly and allow corrections; do not ask the user to approve a clerical record of an already explicit decision.
+Start again at the ordinary entry without consulting the old index or the cleanup notes. Trace one changed decision into an affected task and check a still-live obligation. If the evidence does not establish intent, keep that point unresolved and continue independent work. A self-check is distinct from a fresh reader trial.
 
 ## Examples
 
 ### Capture an ordinary project correction
 
 The user says, during settings work, “keep the overview concise; edit multi-field settings in a dialog.” Update the existing project design rules with that scope and rationale. Preserve inline controls for explicitly exempted high-frequency options. Do not wait for “remember” and do not impose the rule on another app.
+
+### Preserve a reason across optimization
+
+A user rejects repeated checks during one authorized operation because they interrupt work. Record the scope and observable outcome in this project's contract. Check whether repeated calls are authorization checks, progress reads or writes. Count the affected calls and preserve independent request, revocation and write protections. Never turn this example into a general rule to skip authorization.
 
 ### Preserve release differences
 
